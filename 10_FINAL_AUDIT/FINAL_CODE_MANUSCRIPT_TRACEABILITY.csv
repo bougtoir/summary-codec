@@ -1,0 +1,23 @@
+manuscript_phrase,canonical_key
+median 2 ms SVG,benchmark.encode.median.svg
+median 70 ms PNG,benchmark.encode.median.png
+median 61 ms TIFF,benchmark.encode.median.tiff
+decode <1 ms,benchmark.decode.median.*
+verify 2-5 ms,benchmark.verify.median.*
+84/84,synthetic_matrix.valid
+48/48,e2e_fresh_encodes
+168 manipulated,manipulated.total
+42 VALID,manipulated.VALID
+55 PARTIALLY_VERIFIABLE,manipulated.PARTIALLY_VERIFIABLE
+56 PAYLOAD_MISSING,manipulated.PAYLOAD_MISSING
+15 CORRUPT,manipulated.CORRUPT
+24 biomedical objects,biomedical.objects / biomedical.reproduced_valid
+n = 686 GBSG2,dataset.gbsg2.n
+n = 569 WDBC,dataset.wdbc.n
+n = 442 diabetes,dataset.diabetes.n
+chi2 = 8.565,gbsg2.logrank.chi2
+P = 0.0034,gbsg2.logrank.p
+RMST 1108.0 / 1216.8 d,gbsg2.rmst1500.*
+S(1000) 0.621 / 0.723,gbsg2.S1000.*
+age SMD = 0.574,gbsg2.table1.age_smd
+113 tests,pytest --collect-only on merged release candidate

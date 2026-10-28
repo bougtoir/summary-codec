@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Summary Codec: selectively recoverable and verifiable scientific figures and tables"
+authors:
+  - family-names: Onishi
+    given-names: Tatsuki
+version: "0.1.0"
+repository-code: "https://github.com/bougtoir/summary-codec"
+license: MIT
+abstract: >-
+  Summary Codec creates scientific figures and tables with declared,
+  machine-verifiable recoverability guarantees. It implements the
+  Scientific Traceability and Usability Protocol (STUP), which maps each
+  declared recoverability level (L0-L4) to a mandatory validation
+  contract covering payload integrity, signature checks, canonical-data
+  reconstruction and semantic consistency between the visible result
+  and the recovered payload. SVG, PNG and TIFF containers are supported
+  for five biomedical object classes (mean/SD, 2x2 contingency,
+  histogram, Kaplan-Meier, Table 1).
+keywords:
+  - reproducibility
+  - scientific figures
+  - scientific tables
+  - semantic validation
+  - recoverability
+  - provenance
+  - machine-readable publishing
+  - open science
+  - data reuse
+  - research software
+commit: cdf64838d1856aa06a81906b6734bbaa86a25d81
+# doi: intentionally absent — Zenodo DOI not yet minted.
+# Insert the real DOI here after archiving; do not invent one.

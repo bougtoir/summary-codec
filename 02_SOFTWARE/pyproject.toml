@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "summarycodec"
+version = "0.1.0"
+description = "Machine-verifiable recoverability contracts for scientific figures and tables"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Tatsuki Onishi" },
+]
+keywords = [
+    "reproducibility",
+    "scientific figures",
+    "scientific tables",
+    "recoverability",
+    "semantic validation",
+    "scientific provenance",
+    "biomedical informatics",
+    "open science",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "cryptography",
+]
+
+[project.urls]
+Homepage = "https://github.com/bougtoir/summary-codec"
+Repository = "https://github.com/bougtoir/summary-codec"
+Issues = "https://github.com/bougtoir/summary-codec/issues"
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib",
+    "pillow",
+    "tifffile",
+    "pandas",
+]
+survival = [
+    "lifelines",
+]
+tiff-compression = [
+    "imagecodecs",
+]
+all = [
+    "matplotlib",
+    "pillow",
+    "tifffile",
+    "pandas",
+    "lifelines",
+    "imagecodecs",
+]
+dev = [
+    "build",
+    "pytest",
+    "twine",
+]
+
+[project.scripts]
+summarycodec = "summarycodec.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["summarycodec*"]

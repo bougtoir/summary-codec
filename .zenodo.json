@@ -1,0 +1,34 @@
+{
+  "title": "Summary Codec: selectively recoverable and verifiable scientific figures and tables",
+  "version": "0.1.0",
+  "description": "Summary Codec creates scientific figures and tables with declared, machine-verifiable recoverability guarantees. It implements the Scientific Traceability and Usability Protocol (STUP), which maps each declared recoverability level (L0-L4) to a mandatory validation contract: payload integrity, signature verification, canonical-data reconstruction and semantic consistency between the visible result and the recovered payload. Supported containers: SVG, PNG, TIFF. Supported object classes: mean/SD, 2x2 contingency, histogram, Kaplan-Meier, Table 1. Validated on synthetic matrices, post-signing manipulation corpora and 24 biomedical objects (GBSG2, WDBC, Efron diabetes).",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Onishi, Tatsuki"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "reproducibility",
+    "scientific figures",
+    "scientific tables",
+    "machine-readable publishing",
+    "biomedical informatics",
+    "research software",
+    "provenance",
+    "semantic validation",
+    "recoverability",
+    "open science"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/bougtoir/summary-codec",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Zenodo DOI to be inserted before manuscript submission. A Nature Methods manuscript describing this release is under preparation/submission; no acceptance status is claimed."
+}

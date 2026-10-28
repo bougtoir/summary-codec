@@ -1,0 +1,33 @@
+key,value,unit,canonical_source,derivation
+benchmark.encode.median.svg,2,ms,03_PHASE1/benchmarks/performance.csv,median of 84 runs per format
+benchmark.decode.median.svg,0.23,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.verify.median.svg,2.38,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.encode.median.png,70,ms,03_PHASE1/benchmarks/performance.csv,median of 84 runs per format
+benchmark.decode.median.png,0.208,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.verify.median.png,4.56,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.encode.median.tiff,61,ms,03_PHASE1/benchmarks/performance.csv,median of 84 runs per format
+benchmark.decode.median.tiff,0.459,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.verify.median.tiff,3.26,ms,03_PHASE1/benchmarks/performance.csv,median
+benchmark.decode.max,6.24,ms,03_PHASE1/benchmarks/performance.csv,max
+benchmark.verify.max,35.38,ms,03_PHASE1/benchmarks/performance.csv,max
+synthetic_matrix.valid,84/84,objects,03_PHASE1/object_class_tests/results.csv,count VALID
+e2e_fresh_encodes,48/48,objects,03_PHASE1/E2E_TEST_RESULTS.md,4 objects x L1-L4 x 3 formats (documented run)
+manipulated.total,168,containers,03_PHASE1/corruption_tests/results.csv,rows
+manipulated.VALID,42,containers,03_PHASE1/corruption_tests/results.csv,count by observed status
+manipulated.PARTIALLY_VERIFIABLE,55,containers,03_PHASE1/corruption_tests/results.csv,count by observed status
+manipulated.PAYLOAD_MISSING,56,containers,03_PHASE1/corruption_tests/results.csv,count by observed status
+manipulated.CORRUPT,15,containers,03_PHASE1/corruption_tests/results.csv,count by observed status
+manipulated.conditions,8,conditions,03_PHASE1/corruption_tests/results.csv,nunique(condition)
+biomedical.objects,24,objects,04_PHASE2/manifests/objects_index.csv,rows
+biomedical.reproduced_valid,24,objects,04_PHASE2/independent_reproduction/reproduction_results.csv,count VALID
+dataset.gbsg2.n,686,rows,04_PHASE2/datasets/raw/gbsg2.csv,row count
+dataset.wdbc.n,569,rows,04_PHASE2/datasets/raw/wdbc.csv,row count
+dataset.diabetes.n,442,rows,04_PHASE2/datasets/raw/diabetes.csv,row count
+gbsg2.logrank.chi2,8.565,chi2,04_PHASE2/reanalysis_demo/reanalysis_results.json,json field
+gbsg2.logrank.p,0.0034,p,same,json field
+gbsg2.rmst1500.untreated,1108.0,days,same,json field
+gbsg2.rmst1500.treated,1216.8,days,same,json field
+gbsg2.S1000.untreated,0.621,survival,same,json field
+gbsg2.S1000.treated,0.723,survival,same,json field
+gbsg2.table1.age_smd,0.574,SMD,same,json field
+adversarial.cases,15,cases,03_PHASE1/adversarial/adversarial_results.csv,"rows, all PASS"

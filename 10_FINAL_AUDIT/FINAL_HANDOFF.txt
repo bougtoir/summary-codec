@@ -1,0 +1,28 @@
+SUMMARY CODEC — FINAL HANDOFF
+=============================
+
+FINAL DECISION: SUBMIT AFTER HUMAN-ONLY ACTIONS
+
+CANONICAL SOFTWARE SHA: 606baf9dd1b29033f1a2b29d5407cf988c4386a3
+  (branch devin/1793150800-summary-codec-final-audit)
+CANONICAL MANUSCRIPT FILE: summary_codec/09_SUBMISSION_PACKAGE_FINAL/MAIN_MANUSCRIPT_FINAL.md (+ .docx)
+CANONICAL DOCX SHA256: d864179c1a208c7e9478af06b921d05fb9c558f290ad451c6b70816a6700d09a
+TESTS: PASS — 113/113 on frozen tree
+WHEEL E2E: PASS — clean-venv summarycodec[all], all 10 verbs, 3 formats, L0–L4, 5 object classes, 20/20 adversarial
+PUBLIC REPRODUCTION: NOT YET EXECUTED — public mirror stale (see 10_FINAL_AUDIT/FINAL_PUBLIC_REPRODUCTION.md)
+REFERENCES: PASS — 25/25 verified; 4 corrected (Refs 10, 14, 20, 22)
+FIGURES: PASS — all cited, numbered by first citation; Ext Data renumbered 1–3
+TABLES: PASS — Ext Data Table 1, Supplementary Table 1 cited
+OMML: PASS — real OMML equations; zero markdown residue; render clean (9 pp)
+HARDCODE: PASS — canonical registry + traceability matrix; zero discrepancies
+
+REMAINING HUMAN ACTIONS (submission-gating, cannot be automated per instructions):
+  1. Merge the audit PR in bougtoir/wip (supersedes/contains #611 + #623).
+  2. Push devin/1791325011-summary-codec → sync public mirror bougtoir/summary-codec;
+     then run clean-room public reproduction (record in FINAL_PUBLIC_REPRODUCTION.md).
+  3. Create GitHub release v0.1.0; publish PyPI; obtain Zenodo DOI.
+  4. Insert Zenodo DOI at the marked placeholder in Code availability.
+  5. Upload package to Nature Methods (submission itself not executed).
+
+Not executed (by instruction): Phase 3, Phase 4, submission, merge, release,
+PyPI publish, Zenodo publish. No frozen Phase 1–2 evidence was modified.
