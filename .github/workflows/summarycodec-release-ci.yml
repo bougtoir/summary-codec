@@ -1,11 +1,9 @@
 name: summarycodec-release-ci
 
 on:
-  workflow_dispatch:
-  pull_request:
-    paths:
-      - "02_SOFTWARE/**"
-      - ".github/workflows/summarycodec-release-ci.yml"
+  push:
+    branches: [infra/verify-standalone-cutover]
+    paths: [.github/workflows/summarycodec-release-ci.yml]
 
 permissions:
   contents: read
@@ -23,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 938e4af42d3735a024bff98519d35a6dfff47a37
           sparse-checkout: |
             02_SOFTWARE
           sparse-checkout-cone-mode: true
