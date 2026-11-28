@@ -46,6 +46,14 @@ jobs:
           python -m build
           python -m twine check dist/*
 
+      - name: Verify wheel reproducibility
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          python -m build --wheel --outdir "$RUNNER_TEMP/summarycodec-first"
+          rm -rf build *.egg-info
+          python -m build --wheel --outdir "$RUNNER_TEMP/summarycodec-second"
+          cmp "$RUNNER_TEMP"/summarycodec-first/*.whl "$RUNNER_TEMP"/summarycodec-second/*.whl
+
       - name: Clean wheel-install E2E
         run: |
           python -m venv /tmp/summarycodec-wheel
