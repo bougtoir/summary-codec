@@ -1,0 +1,72 @@
+name: summarycodec-release-ci
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "02_SOFTWARE/**"
+      - ".github/workflows/summarycodec-release-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: summarycodec-release-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02_SOFTWARE
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            02_SOFTWARE
+          sparse-checkout-cone-mode: true
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install development environment
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[all,dev]"
+
+      - name: Test full source tree
+        run: python -m pytest tests -q
+
+      - name: Build distributions
+        run: |
+          rm -rf dist build *.egg-info
+          python -m build
+          python -m twine check dist/*
+
+      - name: Clean wheel-install E2E
+        run: |
+          python -m venv /tmp/summarycodec-wheel
+          WHEEL="$(ls dist/*.whl | head -n 1)"
+          /tmp/summarycodec-wheel/bin/python -m pip install --upgrade pip
+          /tmp/summarycodec-wheel/bin/pip install "$WHEEL[all]"
+          /tmp/summarycodec-wheel/bin/summarycodec --help
+          cp tests/release_wheel_e2e.py /tmp/summarycodec-wheel-e2e.py
+          cd /tmp
+          /tmp/summarycodec-wheel/bin/python /tmp/summarycodec-wheel-e2e.py
+
+      - name: Package metadata smoke
+        run: |
+          WHEEL="$(ls dist/*.whl | head -n 1)"
+          python - <<'PY'
+          import zipfile, glob
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as z:
+              names = z.namelist()
+              assert any(n.endswith("METADATA") for n in names)
+              assert any(n.endswith("entry_points.txt") for n in names)
+              assert any(n.startswith("summarycodec/") for n in names)
+          print("wheel metadata/package contents: PASS")
+          PY
