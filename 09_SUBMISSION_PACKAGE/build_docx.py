@@ -130,6 +130,7 @@ def build(src, dst, body_size=12, line_numbers=True):
 
 if __name__ == "__main__":
     build("MAIN_MANUSCRIPT.md", "MAIN_MANUSCRIPT.docx")
-    build("COVER_LETTER.md", "COVER_LETTER.docx", line_numbers=False)
+    if os.path.exists("COVER_LETTER.md"):  # cover letter is kept out of the public repository
+        build("COVER_LETTER.md", "COVER_LETTER.docx", line_numbers=False)
     build("TITLE_ABSTRACT_KEYWORDS.md", "TITLE_ABSTRACT_KEYWORDS.docx", line_numbers=False)
     build("FIGURE_LEGENDS.md", "FIGURE_LEGENDS.docx", body_size=10, line_numbers=False)

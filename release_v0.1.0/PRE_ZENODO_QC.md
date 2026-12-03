@@ -13,7 +13,7 @@ Date (UTC): 2026-10-06.
 | 7 | Release notes accurate (all counts match frozen evidence) | PASS |
 | 8 | No fake DOI (literal placeholder only; no record ID/badge/concept DOI) | PASS |
 | 9 | No secrets/private keys (scan clean; only in-memory demo keypairs — see RELEASE_SECURITY_CHECK) | PASS |
-| 10 | Tests still pass — 101/101 pytest on this commit | PASS |
+| 10 | Tests still pass — 113/113 pytest (re-run in a clean venv on public main `36f901b`, 2026-12-03) | PASS |
 | 11 | CLI smoke passes (`summarycodec --help` in clean venv; editable install verified) | PASS |
 | 12 | Frozen evidence unchanged (no Phase-1/2/test/bundle files touched) | PASS |
 | 13 | STUP terminology consistent (STUP = protocol layer everywhere; not the software name) | PASS |

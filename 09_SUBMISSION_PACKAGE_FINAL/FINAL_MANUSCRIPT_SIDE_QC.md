@@ -22,7 +22,7 @@
 - Semantic vs cryptographic validity explicit (taxonomy + T6 headline +
   retained strong line): PASS
 - All numbers match frozen evidence (84/84, 168→42/56/55/15, 15/15,
-  12/12, 24/24, 101/101, χ²=8.565 P=0.0034, RMST, S(1000), SMD,
+  12/12, 24/24, 113/113, χ²=8.565 P=0.0034, RMST, S(1000), SMD,
   n=686/569/442): PASS
 
 ## Style

@@ -5,8 +5,8 @@ Date (UTC): 2026-10-06. Branch: `devin/1791333727-summary-codec-submission`.
 ## Commands run (verbatim)
 
 ```
-pwd                          → /home/ubuntu/repos/wip/summary_codec
-git rev-parse --show-toplevel → /home/ubuntu/repos/wip
+pwd                          → <wip checkout>/summary_codec
+git rev-parse --show-toplevel → <wip checkout>
 git status                   → clean (all committed)
 git branch --show-current    → devin/1791333727-summary-codec-submission
 git rev-parse HEAD           → cdf64838d1856aa06a81906b6734bbaa86a25d81

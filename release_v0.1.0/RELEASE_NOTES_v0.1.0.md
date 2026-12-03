@@ -33,7 +33,7 @@ Scientific Traceability and Usability Protocol**.
   CORRUPT 15) — zero silent acceptance.
 - T4 independent reproduction: 24/24 biomedical objects VALID +
   reproduced + reanalysis-consistent on a clean machine.
-- T5 pytest regression: 101/101 pass.
+- T5 pytest regression: 113/113 pass.
 - T6 semantic-mismatch adversarial: 15/15 insider re-sign forgeries →
   SEMANTIC_MISMATCH.
 - T7 level-contract violations: 12/12 forged L3/L4 claims →
@@ -61,7 +61,7 @@ Scientific Traceability and Usability Protocol**.
 ```bash
 cd 02_SOFTWARE
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -e .
-.venv/bin/python -m pytest tests -q        # 101 tests
+.venv/bin/python -m pytest tests -q        # 113 tests
 .venv/bin/summarycodec verify <object>     # status taxonomy
 ```
 

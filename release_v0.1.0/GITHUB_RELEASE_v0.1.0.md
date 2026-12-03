@@ -41,7 +41,7 @@ summarycodec decode <object> --out recovered/
 correctly classified (zero silent VALID); 15/15 insider re-sign
 forgeries → SEMANTIC_MISMATCH; 12/12 forged level claims →
 LEVEL_NOT_SATISFIED; 24/24 biomedical objects independently
-reproduced; 101/101 tests pass.
+reproduced; 113/113 tests pass.
 
 ## Known limitations
 

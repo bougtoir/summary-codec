@@ -7,7 +7,7 @@ import pandas as pd, json, glob, os
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":7,
     "axes.titlesize":7,"axes.labelsize":7,"xtick.labelsize":6,"ytick.labelsize":6,
     "legend.fontsize":6,"figure.dpi":300,"savefig.dpi":300,"axes.linewidth":0.6})
-ROOT="/home/ubuntu/repos/wip/summary_codec"
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT=os.path.dirname(os.path.abspath(__file__))
 MM=1/25.4; W=180*MM; H2=120*MM; H3=90*MM
 
