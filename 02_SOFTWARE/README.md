@@ -291,7 +291,7 @@ License: **MIT**
 
 ## Citation
 
-A citable Zenodo DOI will be added to the v0.1.0 public release before manuscript submission.
+Cite v0.1.0 with its Zenodo version DOI: https://doi.org/10.5281/zenodo.24773589. The concept DOI https://doi.org/10.5281/zenodo.24773588 always resolves to the latest version. See also `CITATION.cff` in the repository root.
 
 ## Limitations
 
