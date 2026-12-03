@@ -23,9 +23,10 @@ accepting a degraded object.
 ## Install
 
 ```bash
-pip install -r requirements.txt
-pip install -e .
+pip install summarycodec==0.1.0
 ```
+
+From source: `cd 02_SOFTWARE && pip install -r requirements.txt && pip install -e .`
 
 ## Verify
 
@@ -52,7 +53,7 @@ fabrication. See `RELEASE_NOTES_v0.1.0.md`.
 
 ## Citation / archive
 
-See `CITATION.cff`. Zenodo DOI: `[ZENODO DOI TO BE INSERTED BEFORE
-SUBMISSION]` (archive pending; do not cite a DOI until minted).
+See `CITATION.cff`. Zenodo DOI (v0.1.0): https://doi.org/10.5281/zenodo.24773589
+(concept DOI for all versions: https://doi.org/10.5281/zenodo.24773588).
 
 License: MIT.

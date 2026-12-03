@@ -133,7 +133,9 @@ tifffile, cryptography.
   `release_v0.1.0/RELEASE_MANIFEST_v0.1.0.md`)
 - Software: Summary Codec; protocol layer: STUP
 - Repository: https://github.com/bougtoir/summary-codec
-- Zenodo archive DOI: `[ZENODO DOI TO BE INSERTED BEFORE SUBMISSION]`
+- Zenodo archive DOI (v0.1.0): https://doi.org/10.5281/zenodo.24773589
+- Zenodo concept DOI (all versions): https://doi.org/10.5281/zenodo.24773588
+- PyPI: https://pypi.org/project/summarycodec/0.1.0/
 
 ## Citation
 
