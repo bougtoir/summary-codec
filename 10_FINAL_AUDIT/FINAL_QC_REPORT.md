@@ -72,7 +72,7 @@ Legend: PASS / FAIL / N.A. / NOT YET EXECUTED
 50. 24 attacks classified, no surviving fatal: PASS (FINAL_HOSTILE_REVIEW.md)
 
 ## §13 Public reproduction
-51. Clean reproduction from public mirror: NOT YET EXECUTED (mirror stale; disclosed)
+51. Clean reproduction from public mirror: PASS (executed 2026-10-28; re-verified 2026-12-03 at public release commit 4f00ca7, tag v0.1.0, 113/113)
 
 ## §14 Security/privacy
 52. No PHI/identifiers/paths/keys/credentials in package/wheel/sdist/examples/history: PASS

@@ -9,7 +9,7 @@ CANONICAL MANUSCRIPT FILE: summary_codec/09_SUBMISSION_PACKAGE_FINAL/MAIN_MANUSC
 CANONICAL DOCX SHA256: d864179c1a208c7e9478af06b921d05fb9c558f290ad451c6b70816a6700d09a
 TESTS: PASS — 113/113 on frozen tree
 WHEEL E2E: PASS — clean-venv summarycodec[all], all 10 verbs, 3 formats, L0–L4, 5 object classes, 20/20 adversarial
-PUBLIC REPRODUCTION: NOT YET EXECUTED — public mirror stale (see 10_FINAL_AUDIT/FINAL_PUBLIC_REPRODUCTION.md)
+PUBLIC REPRODUCTION: PASS — executed 2026-10-28; re-verified 2026-12-03 at public release commit 4f00ca7 (tag v0.1.0), 113/113 (see 10_FINAL_AUDIT/FINAL_PUBLIC_REPRODUCTION.md)
 REFERENCES: PASS — 25/25 verified; 4 corrected (Refs 10, 14, 20, 22)
 FIGURES: PASS — all cited, numbered by first citation; Ext Data renumbered 1–3
 TABLES: PASS — Ext Data Table 1, Supplementary Table 1 cited
