@@ -377,9 +377,9 @@ themselves self-describing.
 
 The complete implementation, test suite, frozen evidence and this
 manuscript's reproducibility bundle are available at
-https://github.com/bougtoir/summary-codec (release v0.1.0; evidence
-commit `9b65862e` on the development branch; MIT license).
-[ZENODO DOI TO BE INSERTED BEFORE SUBMISSION]
+https://github.com/bougtoir/summary-codec (release v0.1.0, commit
+`4f00ca7`; MIT license) and archived on Zenodo at
+https://doi.org/10.5281/zenodo.24773589.
 
 ## References
 

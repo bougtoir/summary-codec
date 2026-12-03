@@ -4,11 +4,10 @@
 
 > Onishi, T. (2026). *Summary Codec: selectively recoverable and
 > verifiable scientific figures and tables* (Version 0.1.0) [Computer
-> software]. https://github.com/bougtoir/summary-codec — Zenodo DOI:
-> `[ZENODO DOI TO BE INSERTED BEFORE SUBMISSION]`
+> software]. Zenodo. https://doi.org/10.5281/zenodo.24773589
 
-(BibTeX available from `CITATION.cff` once the DOI exists; the `doi`
-field is intentionally absent until minted.)
+(Version DOI for v0.1.0. The concept DOI covering all versions is
+10.5281/zenodo.24773588. BibTeX is available from `CITATION.cff`.)
 
 ## Manuscript citation placeholder (pre-publication)
 
