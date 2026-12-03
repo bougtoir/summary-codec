@@ -12,6 +12,17 @@ Date: 2026-12-03. Scope: `09_SUBMISSION_PACKAGE_FINAL/MAIN_MANUSCRIPT_FINAL.md` 
 2. Online Methods, *STUP recovery levels*:
    `L0, integrity of *V* and *P* only` → `L0, visual integrity only, with no scientific recovery payload`
    (L1–L4 definitions unchanged).
+3. Scope extension approved by the author after the first QC pass returned REVISE:
+   `Extended Data Table 1` (`09_SUBMISSION_PACKAGE/EXTENDED_DATA/Extended_Data_Table_1_levels.md`,
+   package `03_EXTENDED_DATA/`), L0 and L1 rows only, aligned with the implementation:
+   - L0 guarantee `(integrity of V and P)` → `(visual integrity only; no scientific recovery payload)`;
+     mandatory content `inputs, displayed, hashes, signature` → `visible-file hash, manifest hash chain, signature`.
+   - L1 mandatory content `+ recoverable displayed map` → `+ inputs, displayed (recoverable displayed map)`
+     (the table is cumulative, so inputs/displayed move from L0 to L1).
+   Implementation basis: `core/codec.py` `build_payload` (rank 0 → `payload_scope: "none"`, no
+   `inputs`/`displayed`/`analysis_results`), `_mandatory_checks` (rank 0 →
+   `envelope_present, hash_chain, signature, visible_hash`; rank ≥ 1 adds displayed/semantic checks),
+   `validators/__init__.py` (`visual_only_contract`: "L0 carries no scientific recovery payload").
 
 DOCX regenerated with the existing `build_final_docx.py` (same builder as baseline).
 
@@ -19,6 +30,7 @@ DOCX regenerated with the existing `build_final_docx.py` (same builder as baseli
 
 - Markdown: 2 hunks, exactly the two changes above (one hard-wrapped line became two).
 - DOCX paragraph text (76 → 76 paragraphs): 2 paragraphs differ (p30 L0 definition, p40 log-rank); no other textual change.
+- Extended Data Table 1: 2 rows differ (L0, L1), exactly change 3; L2–L4 rows and notes unchanged.
 - Unexpected textual changes: 0.
 
 PASS
@@ -37,15 +49,13 @@ PASS
 Methods: "L0, visual integrity only, with no scientific recovery payload"
 Results: "L0 declares visual integrity only."
 Software/spec: `01_SPECIFICATION/RECOVERY_LEVELS.md` "L0 — Visual only. No recovery guarantee … no payload contract is asserted"; `summarycodec/signing.py` "A true L0 object carries no source data … visual-only L0 object".
-Methods / Results / spec: consistent (visual-only, no scientific recovery payload, distinct from L1+).
+Extended Data Table 1: "visual integrity only; no scientific recovery payload"; mandatory content
+visible-file hash, manifest hash chain, signature; inputs/displayed first required at L1.
+Methods / Results / spec / Extended Data Table 1: consistent (visual-only, no scientific recovery
+payload, distinct from L1+).
 
-Extended Data Table 1 (not edited; out of scope for this turn): L0 row still reads
-"Confirm the visible file has not changed (integrity of V and P)" with mandatory content
-"inputs, displayed, hashes, signature". This contradicts the corrected Methods, Results and the
-implementation (it asserts P integrity and payload content at L0). Pre-existing, but the
-instruction "do not create inconsistency with Extended Data Table 1" is not met.
-
-FAIL (Extended Data Table 1 L0 row only)
+First pass: FAIL (Extended Data Table 1 L0 row still read "integrity of V and P" with payload
+content). After change 3: PASS
 
 ## Figure/table citations
 
@@ -87,11 +97,12 @@ Submission folders 01–05 (text files and DOCX text), 0 hits each: `101/101`, D
 (`TO BE INSERTED`, `ZENODO DOI`), `9b65862e`, `cdf6483`, `2 df-adjusted groups`,
 `integrity of *V* and *P*`, local absolute paths (`/home/ubuntu`, `/Users/`), `Kovacevic`,
 `Ann. Statist`.
-Hit: `integrity of V and P` ×1 in `03_EXTENDED_DATA/Extended_Data_Table_1_levels.md` (same issue as above).
+First pass: 1 hit for `integrity of V and P` in `03_EXTENDED_DATA/Extended_Data_Table_1_levels.md`;
+after change 3: 0 hits.
 Note: "Wisconsin Diagnostic Breast Cancer cytology set" remains in Results prose as the dataset
 description; the corrected Ref. 16 title is unaffected.
 
-FAIL (1 hit, Extended Data Table 1)
+PASS
 
 ## Reused prior QC
 
@@ -103,7 +114,4 @@ validation; PyPI validation; Zenodo DOI resolution; cover-letter rendering.
 
 ## FINAL DECISION
 
-REVISE
-
-Remaining blocker: Extended Data Table 1 L0 row must be aligned with "visual integrity only, no
-scientific recovery payload" (requires an explicit scope extension to edit Extended Data).
+READY FOR HUMAN PORTAL WORK
