@@ -1,5 +1,19 @@
 # Summary Codec enables selectively recoverable and verifiable scientific figures and tables
 
+**Abstract** Scientific figures and tables usually terminate their own reusability:
+the numbers are visible, but nothing inside the object proves what can
+be recovered, reproduced or reanalyzed. We present Summary Codec, a
+recoverability standard in which each published object declares a
+recovery level (L0–L4) enforced by a machine-verifiable contract
+binding the visible result, payload, analysis semantics, provenance and
+integrity. Across five object classes and three formats, 84/84 encodings
+verified as valid; all 168 manipulated containers were correctly
+classified without silent acceptance; 113/113 tests passed. Insider
+forgeries that pass every cryptographic check are rejected as semantic
+mismatches (15/15), and forged level claims are rejected (12/12). From
+published objects alone, 24/24 biomedical results were independently
+reproduced and reanalyzed.
+
 Scientific methods keep evolving after publication, but the result
 objects that publication leaves behind — the figures and tables — tend
 to become computationally terminal: visible, but not recoverable. A
@@ -379,7 +393,7 @@ The complete implementation, test suite, frozen evidence and this
 manuscript's reproducibility bundle are available at
 https://github.com/bougtoir/summary-codec (release v0.1.0, commit
 `4f00ca7`; MIT license) and archived on Zenodo at
-https://doi.org/10.5281/zenodo.24773589.
+https://doi.org/10.5281/zenodo.24773589 (ref. 26).
 
 ## References
 
@@ -441,6 +455,11 @@ https://doi.org/10.5281/zenodo.24773589.
 25. Royston, P. & Parmar, M. K. Restricted mean survival time: an
     alternative to the hazard ratio. *BMC Med. Res. Methodol.* **13**,
     152 (2013).
+26. Onishi, T. Summary Codec: selectively recoverable and verifiable
+    scientific figures and tables (v0.1.0). *Zenodo*
+    https://doi.org/10.5281/zenodo.24773589 (2026).
+
+**Funding** The author received no specific funding for this work.
 
 **Author contributions** T.O. conceived the method, implemented the
 software, performed validation, and wrote the manuscript.
