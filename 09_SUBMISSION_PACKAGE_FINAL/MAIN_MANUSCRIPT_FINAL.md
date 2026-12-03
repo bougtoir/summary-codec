@@ -279,7 +279,8 @@ pixel identity are distinguished rather than conflated.
 
 **STUP recovery levels.** The Scientific Traceability and Usability
 Protocol (STUP) defines the contract layer within Summary Codec: L0,
-integrity of *V* and *P* only; L1, displayed values recoverable; L2,
+visual integrity only, with no scientific recovery payload; L1,
+displayed values recoverable; L2,
 `analyze()` re-execution on `inputs` equals stored `analysis_results`;
 L3, the object's prespecified secondary-query family is present in the
 payload and executable; L4, `canonical_dataset()` hashes to
@@ -358,7 +359,7 @@ inspect→verify→decode→reproduce→reanalyze on every object in
 state.
 
 **Statistical analysis.** Secondary reanalysis used the log-rank test
-(Peto & Peto²⁴; χ² = 8.565, *P* = 0.0034, 2 df-adjusted groups),
+(Peto & Peto²⁴; χ² = 8.565, *P* = 0.0034),
 restricted mean survival time²⁵ to τ = 1500 d, landmark survival at
 1000 d, and standardized mean differences for Table 1 variables. All
 statistics were computed from object payloads alone; figures' statistical
