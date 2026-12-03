@@ -123,4 +123,5 @@ def build(src, dst, body_size=12, line_numbers=True):
 if __name__ == "__main__":
     d = Path(__file__).resolve().parent
     build(d/"MAIN_MANUSCRIPT_FINAL.md", d/"MAIN_MANUSCRIPT_FINAL.docx")
-    build(d/"COVER_LETTER_FINAL.md", d/"COVER_LETTER_FINAL.docx", line_numbers=False)
+    if (d/"COVER_LETTER_FINAL.md").exists():  # cover letter is kept out of the public repository
+        build(d/"COVER_LETTER_FINAL.md", d/"COVER_LETTER_FINAL.docx", line_numbers=False)

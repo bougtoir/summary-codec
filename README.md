@@ -122,7 +122,7 @@ tifffile, cryptography.
 
 ## Reproducibility
 
-- Tests: `cd 02_SOFTWARE && python -m pytest tests` (101 tests)
+- Tests: `cd 02_SOFTWARE && python -m pytest tests` (113 tests)
 - Full frozen evidence and re-run scripts: `03_PHASE1/`, `04_PHASE2/`,
   `07_REPRODUCIBILITY_BUNDLE/`
 - Gates: `GATE1` = GO; `GATE2` = 29/32; `GATE3` revised = 35/40

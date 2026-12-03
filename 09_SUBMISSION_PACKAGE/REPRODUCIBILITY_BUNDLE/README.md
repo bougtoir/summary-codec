@@ -24,7 +24,7 @@ drift or tampering, not updated results.
 | T2 | encode→verify, 4 objects × L1–L4 × 3 formats (plus 84-cell object-class matrix) | 48/48 VALID; 84/84 VALID |
 | T3 | 8 manipulation conditions, 168 containers | VALID 42, PAYLOAD_MISSING 56, PARTIALLY_VERIFIABLE 55, CORRUPT 15; zero silent VALID |
 | T4 | independent reproduction, 24 biomedical objects | 24/24 VALID + reproduced + reanalysis_ok |
-| T5 | regression suite | 101/101 pass |
+| T5 | regression suite | 113/113 pass |
 | T6 | insider re-sign forgery | 15/15 SEMANTIC_MISMATCH |
 | T7 | forged level claims | 12/12 LEVEL_NOT_SATISFIED |
 

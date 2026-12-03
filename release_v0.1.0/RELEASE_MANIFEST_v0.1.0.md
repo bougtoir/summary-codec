@@ -11,7 +11,7 @@
   `survival` (Kaplan–Meier), `table1`
 - STUP levels: L0–L4 (contracts in
   `01_SPECIFICATION/VALIDATION_CONTRACTS.md`)
-- Test totals: 101/101 pytest; 84/84 matrix; 168/168 manipulation;
+- Test totals: 113/113 pytest; 84/84 matrix; 168/168 manipulation;
   15/15 T6; 12/12 T7; 24/24 Phase-2 reproduction
 - License: MIT
 - Archive files: source (`02_SOFTWARE/`), tests, examples, docs,

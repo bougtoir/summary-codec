@@ -1,10 +1,10 @@
 # E2E TEST RESULTS — Summary Codec
 
 Date (UTC): 2026-10-06
-Frozen specification: `/home/ubuntu/summary_codec_test_plan.md` (T1–T5 +
+Frozen specification: `summary_codec_test_plan.md` (session-local, outside the repository) (T1–T5 +
 families T6/T7 added on user instruction 2026-10-06).
 Environment: clean `python3 -m venv` on Python 3.10; CLI only.
-Project: `/home/ubuntu/repos/wip/summary_codec` (branch
+Project: `<wip checkout>/summary_codec` (branch
 `devin/1791325011-summary-codec`).
 
 ## Result summary
