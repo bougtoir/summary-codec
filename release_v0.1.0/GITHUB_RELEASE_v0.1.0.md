@@ -23,7 +23,7 @@ accepting a degraded object.
 ## Install
 
 ```bash
-pip install summarycodec==0.1.0
+pip install "summarycodec[all]==0.1.0"   # PNG/TIFF support needs the viz extras (included in all)
 ```
 
 From source: `cd 02_SOFTWARE && pip install -r requirements.txt && pip install -e .`
