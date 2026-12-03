@@ -403,7 +403,7 @@ https://doi.org/10.5281/zenodo.24773589 (ref. 26).
    *Nat. Hum. Behav.* **1**, 0021 (2017).
 3. Peng, R. D. Reproducible research in computational science.
    *Science* **334**, 1226–1227 (2011).
-4. Vandewalle, P., Kovacevic, J. & Vetterli, M. Reproducible research in
+4. Vandewalle, P., Kovačević, J. & Vetterli, M. Reproducible research in
    signal processing. *IEEE Signal Process. Mag.* **26**, 37–47 (2009).
 5. Wilkinson, M. D. *et al.* The FAIR Guiding Principles for scientific
    data management and stewardship. *Sci. Data* **3**, 160018 (2016).
@@ -431,15 +431,17 @@ https://doi.org/10.5281/zenodo.24773589 (ref. 26).
 15. Schumacher, M. *et al.* Randomized 2 × 2 trial evaluating hormonal
     treatment and the duration of chemotherapy in node-positive breast
     cancer patients. *J. Clin. Oncol.* **12**, 2086–2093 (1994).
-16. Wolberg, W., Street, W. N. & Mangasarian, O. Wisconsin Diagnostic
-    Breast Cancer (WDBC). *UCI Machine Learning Repository*
-    doi:10.24432/C5DW2B (1995).
+16. Wolberg, W., Mangasarian, O., Street, N. & Street, W. Breast Cancer
+    Wisconsin (Diagnostic). *UCI Machine Learning Repository*
+    https://doi.org/10.24432/C5DW2B (1993).
 17. Efron, B., Hastie, T., Johnstone, I. & Tibshirani, R. Least angle
-    regression. *Ann. Statist.* **32**, 407–499 (2004).
+    regression. *Ann. Stat.* **32**, 407–499 (2004).
 18. Lebo, T., Sahoo, S. & McGuinness, D. PROV-O: The PROV Ontology.
-    *W3C Recommendation* (2013).
-19. C2PA Technical Specification v2.1. Coalition for Content Provenance
-    and Authenticity (2024).
+    *W3C Recommendation* https://www.w3.org/TR/prov-o/ (2013).
+19. Coalition for Content Provenance and Authenticity. C2PA Technical
+    Specification v2.1.
+    https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html
+    (2024).
 20. Gavish, M. & Donoho, D. Three dream applications of verifiable
     computational results. *Comput. Sci. Eng.* **14**, 26–31 (2012).
 21. Bik, E. M., Casadevall, A. & Fang, F. C. The prevalence of

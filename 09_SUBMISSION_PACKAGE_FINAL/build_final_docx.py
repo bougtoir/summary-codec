@@ -98,7 +98,22 @@ def build(src, dst, body_size=12, line_numbers=True):
                     add_runs(cp, cell)
                     for r in cp.runs: r.font.size = Pt(10)
             continue
-        text = " ".join(l.strip() for l in lines)
+        if re.match(r"\d+\. ", lines[0]):
+            items = []
+            for l in lines:
+                if re.match(r"\d+\. ", l) or not items:
+                    items.append([l])
+                else:
+                    items[-1].append(l)
+            texts = [" ".join(l.strip() for l in it) for it in items]
+        else:
+            texts = [" ".join(l.strip() for l in lines)]
+        for text in texts:
+            _paragraph(doc, text, body_size)
+    doc.save(dst)
+    print("wrote", dst)
+
+def _paragraph(doc, text, body_size):
         p = doc.add_paragraph()
         segs = re.split(r"\*\*([^*]+)\*\*", text)
         for k, sg in enumerate(segs):
@@ -117,8 +132,6 @@ def build(src, dst, body_size=12, line_numbers=True):
                 r.font.name = "Times New Roman"
             r.font.color.rgb = RGBColor(0, 0, 0)
         p.paragraph_format.space_after = Pt(6)
-    doc.save(dst)
-    print("wrote", dst)
 
 if __name__ == "__main__":
     d = Path(__file__).resolve().parent
