@@ -29,6 +29,5 @@ keywords:
   - open science
   - data reuse
   - research software
-commit: cdf64838d1856aa06a81906b6734bbaa86a25d81
-# doi: intentionally absent — Zenodo DOI not yet minted.
-# Insert the real DOI here after archiving; do not invent one.
+commit: 4f00ca7ef888aa81ca604a5200154eb1741065cd
+doi: 10.5281/zenodo.24773589
