@@ -1,164 +1,202 @@
-import numpy as np, matplotlib
-matplotlib.use("Agg")
+"""Main Figures 1-6 (SVG, PNG 300 dpi, TIFF 600 dpi) at final print size."""
+import json, os, sys
+import numpy as np, matplotlib, pandas as pd
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-import pandas as pd, json, glob, os
+from matplotlib.patches import FancyBboxPatch
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from figkit import MMFigure, FS, measure_mm, box, frame, arrow, bar_labels, despine, save, layout_qc
 
-plt.rcParams.update({"font.family":"DejaVu Sans","font.size":7,
-    "axes.titlesize":7,"axes.labelsize":7,"xtick.labelsize":6,"ytick.labelsize":6,
-    "legend.fontsize":6,"figure.dpi":300,"savefig.dpi":300,"axes.linewidth":0.6})
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT=os.path.dirname(os.path.abspath(__file__))
-MM=1/25.4; W=180*MM; H2=120*MM; H3=90*MM
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.dirname(os.path.abspath(__file__))
+W = 180
 
-# ---------- Figure 1: concept / architecture ----------
-fig,axs=plt.subplots(1,2,figsize=(W,70*MM),gridspec_kw={"width_ratios":[1.15,1]})
-ax=axs[0]; ax.set_xlim(0,10); ax.set_ylim(0,10); ax.axis("off")
-ax.text(0,9.6,"a",fontweight="bold",fontsize=8)
-def box(x,y,w,h,t,fc):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.15",fc=fc,ec="k",lw=0.7))
-    ax.text(x+w/2,y+h/2,t,ha="center",va="center",fontsize=6.5)
-box(3.4,7.4,3.2,1.3,"Visible object V\n(figure or table)","#dce9f7")
-box(0.2,4.6,3.0,1.3,"Payload P\ncanonical JSON:\ninputs, displayed","#e9f5e6")
-box(3.4,4.6,3.2,1.3,"Manifest M\nlevel, hashes,\nprovenance, contract C","#fdf2d0")
-box(6.8,4.6,3.0,1.3,"Signature Σ\nEd25519 over\nH(M)+H(P)","#f7dcdc")
-box(3.4,1.4,3.2,1.3,"Envelope in container\nSVG metadata · PNG scDC · TIFF tag","#e8e8e8")
-for (a,b) in [((5,7.4),(5,5.9)),((3.2,5.2),(3.4,5.2)),((6.6,5.2),(6.8,5.2)),((5,4.6),(5,2.7))]:
-    ax.add_patch(FancyArrowPatch(a,b,arrowstyle="-|>",mutation_scale=8,lw=0.8,color="0.3"))
-ax.text(5,0.6,"O = (V, P, M, C, Σ)",ha="center",fontsize=7,fontweight="bold")
-ax2=axs[1]; ax2.set_xlim(0,10); ax2.set_ylim(0,10); ax2.axis("off")
-ax2.text(0,9.6,"b",fontweight="bold",fontsize=8)
-steps=["1 detect format","2 extract envelope","3 verify hashes","4 verify signature",
-       "5 recompute V from P","6 run level contract","→ explicit status"]
-colours=["#dce9f7"]*5+["#fdf2d0"]+["#e9f5e6"]
-for i,(s,c) in enumerate(zip(steps,colours)):
-    ax2.add_patch(FancyBboxPatch((1.2,8.2-i*1.1),7.6,0.9,boxstyle="round,pad=0.1",fc=c,ec="k",lw=0.7))
-    ax2.text(5,8.65-i*1.1,s,ha="center",va="center",fontsize=6.5)
-    if i<6: ax2.add_patch(FancyArrowPatch((5,8.2-i*1.1),(5,8.0-i*1.1),arrowstyle="-|>",mutation_scale=7,lw=0.7,color="0.3"))
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_1.png"); fig.savefig(f"{OUT}/Figure_1.svg"); plt.close(fig)
 
-# ---------- Figure 2: levels as contracts ----------
-fig,axs=plt.subplots(1,3,figsize=(W,60*MM))
-ax=axs[0]; ax.axis("off"); ax.set_xlim(0,10); ax.set_ylim(0,10)
-ax.text(0,9.8,"a",fontweight="bold",fontsize=8)
-lv=[("L0","visual integrity"),("L1","displayed values"),("L2","re-run analysis"),
-    ("L3","prespecified secondary queries"),("L4","canonical dataset")]
-cols=["#f2f2f2","#dce9f7","#b7d4ee","#8fbde4","#5f9fd4"]
-for i,(l,d) in enumerate(lv):
-    ax.add_patch(FancyBboxPatch((0.3,7.9-i*1.55),3.0+1.4*i,1.35,boxstyle="round,pad=0.1",fc=cols[i],ec="k",lw=0.6))
-    ax.text(0.6,8.35-i*1.55,f"{l}",fontweight="bold",fontsize=7,va="center")
-    ax.text(1.6,8.35-i*1.55,d,fontsize=6,va="center")
-ax.text(5,0.4,"cumulative; higher is not always better",fontsize=6,style="italic",ha="center")
-ax=axs[1]; ax.set_xlim(0,10); ax.set_ylim(0,10); ax.axis("off")
-ax.text(0,9.8,"b",fontweight="bold",fontsize=8)
-ax.text(0.4,8.9,"T7 forged level claims",fontsize=6.5,fontweight="bold")
-cases=[("L3, no secondary data","LEVEL_NOT_SATISFIED"),
-       ("L3, unknown query","LEVEL_NOT_SATISFIED"),
-       ("L4, missing contract","LEVEL_NOT_SATISFIED"),
-       ("L4, wrong canonical hash","LEVEL_NOT_SATISFIED")]
-for i,(c,r) in enumerate(cases):
-    ax.text(0.5,7.9-i*1.1,f"• {c}",fontsize=6)
-    ax.text(0.9,7.45-i*1.1,f"→ {r}",fontsize=6,color="#b02020",fontweight="bold")
-ax=axs[2]
-ax.text(-0.5,9.5,"c",fontweight="bold",fontsize=8,transform=ax.transData)
-ax.bar(["Forged\nclaims","Correctly\nrejected"],[12,12],color=["#b7d4ee","#5f9fd4"],width=0.5)
-ax.text(1,12.3,"12/12",ha="center",fontsize=7,fontweight="bold")
-ax.set_ylabel("containers"); ax.set_ylim(0,14)
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_2.png"); fig.savefig(f"{OUT}/Figure_2.svg"); plt.close(fig)
+def figure_1():
+    F = MMFigure(W, 76)
+    ax = F.axes(0, 0, 102, 70, schematic=True)
+    V = box(ax, 51, 58, "Visible object V\n(figure or table)", "#dce9f7", w=34)
+    M = box(ax, 51, 35, "Manifest M\nlevel, hashes,\nprovenance, contract C", "#fdf2d0")
+    pt, st = "Payload P\ncanonical JSON:\ninputs, displayed", "Signature Σ\nEd25519 over\nH(M)+H(P)"
+    pw, sw, gap = measure_mm(ax, pt)[0] + 4, measure_mm(ax, st)[0] + 4, 6
+    P = box(ax, M["x0"] - gap - pw / 2, 35, pt, "#e9f5e6", w=pw, h=M["h"])
+    S = box(ax, M["x1"] + gap + sw / 2, 35, st, "#f7dcdc", w=sw, h=M["h"])
+    E = box(ax, 51, 13, "Envelope in container\nSVG metadata · PNG scDC · TIFF tag", "#e8e8e8")
+    ax.text(51, 2.5, "O = (V, P, M, C, Σ)", ha="center", va="center", fontsize=FS,
+            fontweight="bold")
+    arrow(ax, (51, V["y0"]), (51, M["y1"]))
+    arrow(ax, (P["x1"], 35), (M["x0"], 35))
+    arrow(ax, (M["x1"], 35), (S["x0"], 35))
+    arrow(ax, (51, M["y0"]), (51, E["y1"]))
+    bx = F.axes(108, 0, 72, 70, schematic=True)
+    steps = ["1 detect format", "2 extract envelope", "3 verify hashes", "4 verify signature",
+             "5 recompute V from P", "6 run level contract", "→ explicit status"]
+    colours = ["#dce9f7"] * 5 + ["#fdf2d0"] + ["#e9f5e6"]
+    h, g, top = 6.0, 3.6, 66.5
+    for i, (s, c) in enumerate(zip(steps, colours)):
+        y1 = top - i * (h + g)
+        box(bx, 36, y1 - h / 2, s, c, w=58, h=h)
+        if i < 6:
+            arrow(bx, (36, y1 - h), (36, y1 - h - g), ms=6)
+    F.label(1, 75, "a"); F.label(109, 75, "b")
+    return F
 
-# ---------- Figure 3: semantic vs cryptographic validity ----------
-fig,ax=plt.subplots(figsize=(140*MM,80*MM))
-ax.set_xlim(0,10); ax.set_ylim(0,10); ax.axis("off")
-def b3(x,y,w,h,t,fc,fs=6):
-    ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.15",fc=fc,ec="k",lw=0.8))
-    ax.text(x+w/2,y+h/2,t,ha="center",va="center",fontsize=fs)
-b3(0.4,7.6,3.0,1.7,"Insider edits\ndisplayed value","#fdf2d0")
-b3(0.4,4.9,3.0,1.7,"recompute hashes\n+ new key + re-sign","#fdf2d0")
-b3(4.3,6.2,2.6,2.0,"Object passes all\ncryptographic checks\n✓ hashes ✓ signature","#dce9f7",fs=6.5)
-b3(4.3,2.2,2.6,2.0,"recomputed V\n≠ stored displayed","#f7dcdc")
-b3(7.8,4.9,2.0,2.4,"SEMANTIC_\nMISMATCH","#b02020",fs=7)
-ax.add_patch(FancyArrowPatch((3.4,8.45),(4.3,7.4),arrowstyle="-|>",mutation_scale=9,lw=0.9))
-ax.add_patch(FancyArrowPatch((3.4,5.75),(4.3,6.4),arrowstyle="-|>",mutation_scale=9,lw=0.9))
-ax.add_patch(FancyArrowPatch((5.6,6.2),(5.6,4.2),arrowstyle="-|>",mutation_scale=9,lw=0.9))
-ax.add_patch(FancyArrowPatch((6.9,3.2),(7.8,5.6),arrowstyle="-|>",mutation_scale=9,lw=0.9))
-ax.add_patch(FancyArrowPatch((6.9,7.2),(7.8,6.4),arrowstyle="-|>",mutation_scale=9,lw=0.9))
-ax.text(5.0,1.2,"15/15 forged objects detected — cryptography alone cannot tell the lie",
-        ha="center",fontsize=7,fontweight="bold")
-ax.text(5.0,0.3,"truth ≠ signature;  the contract = integrity + semantics + level",
-        ha="center",fontsize=6.5,style="italic")
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_3.png"); fig.savefig(f"{OUT}/Figure_3.svg"); plt.close(fig)
 
-# ---------- Figure 4: cross-format matrix + manipulation classes ----------
-fig,axs=plt.subplots(1,3,figsize=(W,60*MM),gridspec_kw={"width_ratios":[1,0.8,1.4]})
-ax=axs[0]; ax.text(-0.15,1.02,"a",fontweight="bold",fontsize=8,transform=ax.transAxes)
-m=np.ones((4,3))
-im=ax.imshow(m,cmap=matplotlib.colors.ListedColormap(["#5f9fd4"]),vmin=0,vmax=1,aspect="auto")
-ax.set_xticks(range(3)); ax.set_xticklabels(["SVG","PNG","TIFF"])
-ax.set_yticks(range(4)); ax.set_yticklabels(["mean_sd","contingency","histogram","survival"])
-for i in range(4):
-    for j in range(3):
-        ax.text(j,i,"4/4\nVALID",ha="center",va="center",fontsize=5,color="white")
-ax.set_title("encode→verify matrix",fontsize=7)
-ax=axs[1]; ax.text(-0.15,1.02,"b",fontweight="bold",fontsize=8,transform=ax.transAxes)
-d=[0.002,0.070,0.061]
-ax.bar(["SVG","PNG","TIFF"],d,color="#8fbde4",width=0.55)
-for x,v in enumerate(d): ax.text(x,v+0.002,f"{v*1000:.0f} ms",ha="center",fontsize=6)
-ax.set_ylabel("encode time (s)"); ax.set_title("median encode",fontsize=7)
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-ax=axs[2]; ax.text(-0.15,1.02,"c",fontweight="bold",fontsize=8,transform=ax.transAxes)
-res=pd.read_csv(f"{ROOT}/03_PHASE1/corruption_tests/results.csv")
-grp=res.groupby("observed").size().reindex(["VALID","PARTIALLY_VERIFIABLE","PAYLOAD_MISSING","CORRUPT"]).fillna(0)
-colors={"VALID":"#5f9fd4","PARTIALLY_VERIFIABLE":"#e8a33d","PAYLOAD_MISSING":"#d96a6a","CORRUPT":"#8a5fa0"}
-ax.barh(range(len(grp)),grp.values,color=[colors[s] for s in grp.index],height=0.6)
-for i,v in enumerate(grp.values): ax.text(v+0.5,i,str(int(v)),va="center",fontsize=6)
-ax.set_yticks(range(len(grp))); ax.set_yticklabels(grp.index,fontsize=6)
-ax.invert_yaxis(); ax.set_xlabel("manipulated containers (n=168)")
-ax.set_title("no silent VALID",fontsize=7)
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_4.png"); fig.savefig(f"{OUT}/Figure_4.svg"); plt.close(fig)
+def figure_2():
+    F = MMFigure(W, 64)
+    ax = F.axes(0, 0, 66, 58, schematic=True)
+    lv = [("L0", "visual integrity"), ("L1", "displayed values"), ("L2", "re-run analysis"),
+          ("L3", "prespecified secondary queries"), ("L4", "canonical dataset")]
+    cols = ["#f2f2f2", "#dce9f7", "#b7d4ee", "#8fbde4", "#5f9fd4"]
+    x0, xd, h, g, top = 1.5, 7.5, 7.4, 1.8, 56.5
+    widths, prev = [], 0
+    for i, (l, d) in enumerate(lv):
+        w = max(18 + 10.5 * i, xd + measure_mm(ax, d)[0] + 2.5, prev + 6)
+        widths.append(w); prev = w
+    for i, (l, d) in enumerate(lv):
+        y1 = top - i * (h + g)
+        ax.add_patch(FancyBboxPatch((x0, y1 - h), widths[i], h, boxstyle="round,pad=0,rounding_size=1.2",
+                                    fc=cols[i], ec="k", lw=0.6))
+        ax.text(x0 + 1.8, y1 - h / 2, l, fontweight="bold", fontsize=FS, va="center")
+        ax.text(x0 + xd, y1 - h / 2, d, fontsize=FS, va="center")
+    ax.text(x0 + widths[-1] / 2, 3.2, "cumulative; higher is not always better", fontsize=FS,
+            style="italic", ha="center", va="center")
+    bx = F.axes(70, 0, 56, 58, schematic=True)
+    bx.text(1, 54.5, "T7 forged level claims", fontsize=FS, fontweight="bold", va="center")
+    cases = [("L3, no secondary data", "LEVEL_NOT_SATISFIED"), ("L3, unknown query", "LEVEL_NOT_SATISFIED"),
+             ("L4, missing contract", "LEVEL_NOT_SATISFIED"), ("L4, wrong canonical hash", "LEVEL_NOT_SATISFIED")]
+    for i, (c, r) in enumerate(cases):
+        y = 46.5 - i * 10.5
+        bx.text(1.5, y, f"• {c}", fontsize=FS, va="center")
+        bx.text(4.5, y - 4.0, f"→ {r}", fontsize=FS, color="#b02020", fontweight="bold", va="center")
+    cx = F.axes(141, 9, 37, 47)
+    cx.bar(["Forged\nclaims", "Correctly\nrejected"], [12, 12], color=["#b7d4ee", "#5f9fd4"], width=0.5)
+    cx.annotate("12/12", (1, 12), xytext=(0, 1.5), textcoords="offset points", ha="center",
+                va="bottom", fontsize=FS, fontweight="bold")
+    cx.set_ylabel("containers"); cx.set_ylim(0, 14)
+    despine(cx)
+    F.label(1, 63, "a"); F.label(71, 63, "b"); F.label(F.left_mm(cx), 63, "c")
+    return F
 
-# ---------- Figure 5: biomedical reproduction ----------
-fig,axs=plt.subplots(1,3,figsize=(W,62*MM))
-rr=json.load(open(f"{ROOT}/04_PHASE2/reanalysis_demo/reanalysis_results.json"))
-ax=axs[0]; ax.text(-0.15,1.02,"a",fontweight="bold",fontsize=8,transform=ax.transAxes)
-km=rr["landmark_S1000d"]
-ax.bar(["untreated","treated"],[km["no"],km["yes"]],color=["#b7d4ee","#5f9fd4"],width=0.55)
-ax.set_ylabel("S(1000 d)"); ax.set_title("landmark survival (from figure alone)",fontsize=7)
-for x,v in enumerate([km["no"],km["yes"]]): ax.text(x,v+0.01,f"{v:.3f}",ha="center",fontsize=6)
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-ax=axs[1]; ax.text(-0.15,1.02,"b",fontweight="bold",fontsize=8,transform=ax.transAxes)
-rm=rr["rmst_1500d"]
-ax.bar(["untreated","treated"],[rm["no"],rm["yes"]],color=["#b7d4ee","#5f9fd4"],width=0.55)
-ax.set_ylabel("RMST (days, τ=1500)"); ax.set_title("restricted mean survival",fontsize=7)
-for x,v in enumerate([rm["no"],rm["yes"]]): ax.text(x,v+15,f"{v:.1f}",ha="center",fontsize=6)
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-ax=axs[2]; ax.text(-0.15,1.02,"c",fontweight="bold",fontsize=8,transform=ax.transAxes)
-smd=rr["table1_smd_by_arm"]
-labels=list(smd.keys()); vals=[smd[k] for k in labels]
-ax.barh(range(len(vals)),vals,color="#8fbde4",height=0.55)
-ax.axvline(0,color="k",lw=0.6)
-ax.set_yticks(range(len(vals))); ax.set_yticklabels(labels,fontsize=6)
-ax.set_xlabel("standardized mean difference"); ax.set_title("Table 1 SMDs",fontsize=7)
-ax.invert_yaxis()
-for s in ["top","right"]: ax.spines[s].set_visible(False)
-fig.suptitle("log-rank χ² = 8.565, P = 0.0034  ·  24/24 objects VALID + reproduced + reanalysis_ok",
-             fontsize=7,y=1.02)
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_5.png",bbox_inches="tight"); fig.savefig(f"{OUT}/Figure_5.svg",bbox_inches="tight"); plt.close(fig)
 
-# ---------- Figure 6: threat model boundary ----------
-fig,ax=plt.subplots(figsize=(140*MM,75*MM))
-ax.set_xlim(0,10); ax.set_ylim(0,10); ax.axis("off")
-ax.add_patch(FancyBboxPatch((0.4,1.0),5.6,8.0,boxstyle="round,pad=0.2",fc="#e9f5e6",ec="k",lw=0.9))
-ax.text(3.2,8.6,"INSIDE the claimed threat model",ha="center",fontsize=7.5,fontweight="bold")
-inside=["post-signing payload edits → SIGNATURE_INVALID","envelope stripping → PAYLOAD_MISSING",
-        "visible-content alteration → PARTIALLY_VERIFIABLE","insider re-sign forgery → SEMANTIC_MISMATCH",
-        "forged level claims → LEVEL_NOT_SATISFIED","corrupt containers → CORRUPT"]
-for i,t in enumerate(inside): ax.text(0.7,7.7-i*1.05,"✓ "+t,fontsize=6.5)
-ax.add_patch(FancyBboxPatch((6.4,1.0),3.4,8.0,boxstyle="round,pad=0.2",fc="#f7dcdc",ec="k",lw=0.9))
-ax.text(8.1,8.6,"OUTSIDE (disclosed)",ha="center",fontsize=7.5,fontweight="bold")
-outside=["pre-signing fabrication","fraud prevention in general","author-chosen non-disclosure",
-         "naive re-save stripping\n(detected, not silent)"]
-for i,t in enumerate(outside): ax.text(6.7,7.7-i*1.15,"✗ "+t,fontsize=6.5)
-fig.tight_layout(); fig.savefig(f"{OUT}/Figure_6.png"); fig.savefig(f"{OUT}/Figure_6.svg"); plt.close(fig)
-print("figures written")
+def figure_3():
+    F = MMFigure(140, 82)
+    ax = F.axes(0, 0, 140, 82, schematic=True)
+    A = box(ax, 24, 70, "Insider edits\ndisplayed value", "#fdf2d0", w=42, h=13)
+    B = box(ax, 24, 48, "recompute hashes\n+ new key + re-sign", "#fdf2d0", w=42, h=13)
+    C = box(ax, 70, 59, "Object passes all\ncryptographic checks\n✓ hashes ✓ signature", "#dce9f7", w=36, h=16)
+    D = box(ax, 70, 29, "recomputed V\n≠ stored displayed", "#f7dcdc", w=36, h=14)
+    E = box(ax, 120, 46, "SEMANTIC_\nMISMATCH", "#b02020", w=28, h=20, color="white",
+            fontweight="bold")
+    arrow(ax, (A["x1"], A["cy"]), (C["x0"], C["cy"] + 4), lw=0.9, ms=8)
+    arrow(ax, (B["x1"], B["cy"]), (C["x0"], C["cy"] - 4), lw=0.9, ms=8)
+    arrow(ax, (C["cx"], C["y0"]), (D["cx"], D["y1"]), lw=0.9, ms=8)
+    arrow(ax, (D["x1"], D["cy"]), (E["x0"], E["cy"] - 5), lw=0.9, ms=8)
+    arrow(ax, (C["x1"], C["cy"]), (E["x0"], E["cy"] + 5), lw=0.9, ms=8)
+    ax.text(70, 12, "15/15 forged objects detected — cryptography alone cannot tell the lie",
+            ha="center", va="center", fontsize=FS, fontweight="bold")
+    ax.text(70, 5, "truth ≠ signature;  the contract = integrity + semantics + level",
+            ha="center", va="center", fontsize=FS, style="italic")
+    return F
+
+
+def figure_4():
+    F = MMFigure(W, 64)
+    ax = F.axes(19, 10, 36, 46)
+    m = np.ones((4, 3))
+    ax.imshow(m, cmap=matplotlib.colors.ListedColormap(["#5f9fd4"]), vmin=0, vmax=1, aspect="auto")
+    ax.set_xticks(range(3)); ax.set_xticklabels(["SVG", "PNG", "TIFF"])
+    ax.set_yticks(range(4)); ax.set_yticklabels(["mean_sd", "contingency", "histogram", "survival"])
+    for i in range(4):
+        for j in range(3):
+            ax.text(j, i, "4/4\nVALID", ha="center", va="center", fontsize=FS, color="white",
+                    linespacing=1.1)
+    ax.set_title("encode→verify matrix", fontsize=FS, pad=9)
+    bx = F.axes(77, 10, 30, 46)
+    d = [0.002, 0.070, 0.061]
+    bx.bar(["SVG", "PNG", "TIFF"], d, color="#8fbde4", width=0.55)
+    bar_labels(bx, range(3), d, lambda v: f"{v*1000:.0f} ms")
+    bx.set_ylabel("encode time (s)"); bx.set_title("median encode", fontsize=FS, pad=9)
+    despine(bx)
+    cx = F.axes(146, 10, 30, 46)
+    res = pd.read_csv(f"{ROOT}/03_PHASE1/corruption_tests/results.csv")
+    grp = res.groupby("observed").size().reindex(
+        ["VALID", "PARTIALLY_VERIFIABLE", "PAYLOAD_MISSING", "CORRUPT"]).fillna(0)
+    colors = {"VALID": "#5f9fd4", "PARTIALLY_VERIFIABLE": "#e8a33d", "PAYLOAD_MISSING": "#d96a6a",
+              "CORRUPT": "#8a5fa0"}
+    cx.barh(range(len(grp)), grp.values, color=[colors[s] for s in grp.index], height=0.6)
+    for i, v in enumerate(grp.values):
+        cx.annotate(str(int(v)), (v, i), xytext=(1.5, 0), textcoords="offset points",
+                    va="center", fontsize=FS)
+    cx.set_yticks(range(len(grp))); cx.set_yticklabels(grp.index, fontsize=FS)
+    cx.set_xticks(range(0, 51, 10))
+    cx.invert_yaxis(); cx.set_xlabel("manipulated containers (n=168)")
+    cx.set_title("no silent VALID", fontsize=FS, pad=9)
+    despine(cx)
+    top = 63
+    F.label(F.left_mm(ax), top, "a"); F.label(F.left_mm(bx), top, "b"); F.label(F.left_mm(cx), top, "c")
+    return F
+
+
+def figure_5():
+    F = MMFigure(W, 70)
+    rr = json.load(open(f"{ROOT}/04_PHASE2/reanalysis_demo/reanalysis_results.json"))
+    F.text(W / 2, 67.5, "log-rank χ² = 8.565, P = 0.0034  ·  24/24 objects VALID + reproduced + reanalysis_ok",
+           ha="center", va="center", fontsize=FS)
+    ax = F.axes(14, 9, 42, 44)
+    km = rr["landmark_S1000d"]
+    ax.bar(["untreated", "treated"], [km["no"], km["yes"]], color=["#b7d4ee", "#5f9fd4"], width=0.55)
+    ax.set_ylabel("S(1000 d)"); ax.set_title("landmark survival (from figure alone)", fontsize=FS, pad=9)
+    bar_labels(ax, range(2), [km["no"], km["yes"]], lambda v: f"{v:.3f}")
+    despine(ax)
+    bx = F.axes(76, 9, 42, 44)
+    rm = rr["rmst_1500d"]
+    bx.bar(["untreated", "treated"], [rm["no"], rm["yes"]], color=["#b7d4ee", "#5f9fd4"], width=0.55)
+    bx.set_ylabel("RMST (days, τ=1500)"); bx.set_title("restricted mean survival", fontsize=FS, pad=9)
+    bar_labels(bx, range(2), [rm["no"], rm["yes"]], lambda v: f"{v:.1f}")
+    despine(bx)
+    cx = F.axes(136, 9, 41, 44)
+    smd = rr["table1_smd_by_arm"]
+    labels = list(smd.keys()); vals = [smd[k] for k in labels]
+    cx.barh(range(len(vals)), vals, color="#8fbde4", height=0.55)
+    cx.axvline(0, color="k", lw=0.6)
+    cx.set_xticks(np.round(np.arange(0, 0.61, 0.1), 1))
+    cx.set_yticks(range(len(vals))); cx.set_yticklabels(labels, fontsize=FS)
+    cx.set_xlabel("standardized mean difference"); cx.set_title("Table 1 SMDs", fontsize=FS, pad=9)
+    cx.invert_yaxis()
+    despine(cx)
+    top = 62
+    F.label(F.left_mm(ax), top, "a"); F.label(F.left_mm(bx), top, "b"); F.label(F.left_mm(cx), top, "c")
+    return F
+
+
+def figure_6():
+    F = MMFigure(140, 62)
+    ax = F.axes(0, 0, 140, 62, schematic=True)
+    inside = ["post-signing payload edits → SIGNATURE_INVALID", "envelope stripping → PAYLOAD_MISSING",
+              "visible-content alteration → PARTIALLY_VERIFIABLE", "insider re-sign forgery → SEMANTIC_MISMATCH",
+              "forged level claims → LEVEL_NOT_SATISFIED", "corrupt containers → CORRUPT"]
+    outside = ["pre-signing fabrication", "fraud prevention in general", "author-chosen non-disclosure",
+               "naive re-save stripping\n(detected, not silent)"]
+    y0, y1, top, step = 3, 58, 49.5, 7.6
+    frame(ax, 2, y0, 82, y1 - y0, "#e9f5e6")
+    frame(ax, 88, y0, 50, y1 - y0, "#f7dcdc")
+    ax.text(43, 54, "INSIDE the claimed threat model", ha="center", va="center", fontsize=FS,
+            fontweight="bold")
+    ax.text(113, 54, "OUTSIDE (disclosed)", ha="center", va="center", fontsize=FS, fontweight="bold")
+    for i, t in enumerate(inside):
+        ax.text(5, top - i * step, "✓ " + t, fontsize=FS, va="top")
+    for i, t in enumerate(outside):
+        ax.text(91, top - i * step, "✗ " + t, fontsize=FS, va="top", linespacing=1.25)
+    return F
+
+
+FIGURES = {"Figure_1": figure_1, "Figure_2": figure_2, "Figure_3": figure_3,
+           "Figure_4": figure_4, "Figure_5": figure_5, "Figure_6": figure_6}
+
+if __name__ == "__main__":
+    for stem, fn in FIGURES.items():
+        F = fn()
+        issues = layout_qc(F.fig)
+        save(F.fig, OUT, stem)
+        plt.close(F.fig)
+        print(stem, "layout issues:", issues or "none")
