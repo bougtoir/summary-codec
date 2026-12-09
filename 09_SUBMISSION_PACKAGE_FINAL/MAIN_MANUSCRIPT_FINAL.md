@@ -2,7 +2,7 @@
 
 **Abstract** Scientific figures and tables usually terminate their own reusability:
 the numbers are visible, but nothing inside the object proves what can
-be recovered, reproduced or reanalyzed. We present Summary Codec, a
+be recovered, reproduced or reanalyzed. I present Summary Codec, a
 recoverability standard in which each published object declares a
 recovery level (L0–L4) enforced by a machine-verifiable contract
 binding the visible result, payload, analysis semantics, provenance and
@@ -35,7 +35,7 @@ define a standardized, level-specific contract for what must remain
 recoverable from an individual published result object — nor do they
 make such a declaration independently testable.
 
-We describe Summary Codec, a recoverability ecosystem that implements
+I describe Summary Codec, a recoverability ecosystem that implements
 the **Scientific Traceability and Usability Protocol (STUP)**, a
 protocol layer that links each declared recoverability level (L0–L4)
 to a mandatory, machine-verifiable validation contract. Under STUP,
@@ -49,7 +49,7 @@ recovered, and a signed file can be authentic without being
 scientifically consistent. STUP defines the level-aware scientific
 contract: each recoverability claim carries explicit requirements
 verified against the visible result, payload, analysis semantics and
-provenance record. We validate the architecture across five object
+provenance record. I validate the architecture across five object
 classes — group means, 2×2 contingency tables, histograms,
 Kaplan–Meier curves and composite baseline-characteristic tables —
 in three formats (SVG, PNG and TIFF), with 84/84 synthetic encodings
@@ -91,7 +91,7 @@ Data Table 1; Methods).
 
 ### STUP rejects unsupported recoverability-level claims
 
-A level claim has no force if nothing checks it. We therefore treated
+A level claim has no force if nothing checks it. I therefore treated
 STUP's level contracts as adversarial targets (Fig. 2b–d). Validly
 signed objects were forged to declare levels they could not satisfy:
 an L3 declaration with the secondary-query data stripped, an L3
@@ -111,7 +111,7 @@ cryptographic validity (hashes and signature intact), semantic validity
 (the recomputed visible result matches the stored one under the object
 class's equivalence rule), recovery-level validity (the declared
 contract is satisfiable) and scientific truth (out of scope for any
-file format). The headline demonstration is an insider forgery: we
+file format). The headline demonstration is an insider forgery: I
 edited a displayed value inside a valid object, recomputed both
 hashes, substituted a fresh attacker key and re-signed the envelope,
 so that every cryptographic check passed (Fig. 3). STUP's semantic
@@ -165,7 +165,7 @@ but a real constraint (Extended Data Fig. 2).
 
 ### Recovery contracts stay usable outside the authoring environment
 
-We exercised the independent-reader path — install, inspect, verify,
+I exercised the independent-reader path — install, inspect, verify,
 decode, reproduce, reanalyze — on 24 objects built from three frozen
 public cohorts: the GBSG2 breast-cancer trial cohort (n = 686)¹⁵, the
 Wisconsin Diagnostic Breast Cancer cytology set (n = 569)¹⁶ and the
@@ -462,9 +462,9 @@ https://doi.org/10.5281/zenodo.24773589 (ref. 26).
     scientific figures and tables (v0.1.0). *Zenodo*
     https://doi.org/10.5281/zenodo.24773589 (2026).
 
-**Funding** The author received no specific funding for this work.
+**Funding** I received no specific funding for this work.
 
 **Author contributions** T.O. conceived the method, implemented the
 software, performed validation, and wrote the manuscript.
 
-**Competing interests** The author declares no competing interests.
+**Competing interests** I declare no competing interests.
