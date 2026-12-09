@@ -462,9 +462,9 @@ https://doi.org/10.5281/zenodo.24773589 (ref. 26).
     scientific figures and tables (v0.1.0). *Zenodo*
     https://doi.org/10.5281/zenodo.24773589 (2026).
 
-**Funding** The author received no specific funding for this work.
+**Funding** I received no specific funding for this work.
 
 **Author contributions** T.O. conceived the method, implemented the
 software, performed validation, and wrote the manuscript.
 
-**Competing interests** The author declares no competing interests.
+**Competing interests** I declare no competing interests.
