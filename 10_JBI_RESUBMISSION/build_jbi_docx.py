@@ -92,71 +92,73 @@ def _mrun(text, italic=True):
     return f'<m:r>{sty}<m:t xml:space="preserve">{esc}</m:t></m:r>'
 
 
-def _latex_to_omml_runs(src):
-    out = []
+def _read_braced(src, pos):
+    """Read a balanced {...} group starting at pos (where src[pos] == '{')."""
+    depth = 0
+    for j in range(pos, len(src)):
+        if src[j] == "{":
+            depth += 1
+        elif src[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return src[pos + 1 : j], j + 1
+    return src[pos + 1 :], len(src)
+
+
+def _latex_to_omml_xml(src):
+    """Convert LaTeX math subset into valid OOXML OMML XML, including <m:sSub> subscripts."""
+    parts = []
     i = 0
     while i < len(src):
         if src.startswith(r"\mathrm{", i):
-            j = src.index("}", i)
-            out.append((src[i + 8 : j].replace(r"\_", "_"), False))
-            i = j + 1
+            inner, i = _read_braced(src, i + 7)
+            parts.append(_mrun(inner.replace(r"\_", "_"), False))
         elif src.startswith(r"\mathit{", i):
-            j = src.index("}", i)
-            out.append((src[i + 8 : j].replace(r"\_", "_"), True))
-            i = j + 1
+            inner, i = _read_braced(src, i + 7)
+            parts.append(_mrun(inner.replace(r"\_", "_"), True))
         elif src.startswith(r"\text{", i):
-            j = src.index("}", i)
-            out.append((src[i + 6 : j], False))
-            i = j + 1
+            inner, i = _read_braced(src, i + 5)
+            parts.append(_mrun(inner, False))
         elif src.startswith(r"\qquad", i):
-            out.append(("    ", False))
+            parts.append(_mrun("    ", False))
             i += 6
         elif src.startswith(r"\Sigma", i):
-            out.append(("Σ", True))
+            parts.append(_mrun("Σ", True))
             i += 6
         elif src.startswith(r"\dots", i):
-            out.append(("…", False))
+            parts.append(_mrun("…", False))
             i += 5
         elif src.startswith(r"\left(", i):
-            out.append(("(", False))
+            parts.append(_mrun("(", False))
             i += 6
         elif src.startswith(r"\right)", i):
-            out.append((")", False))
+            parts.append(_mrun(")", False))
             i += 7
         elif src.startswith(r"\,", i) or src.startswith(r"\!", i):
             i += 2
         elif src.startswith(r"\|", i):
-            out.append(("‖", False))
+            parts.append(_mrun("‖", False))
             i += 2
         elif src[i] == "_":
-            # subscript token
             if i + 1 < len(src) and src[i + 1] == "{":
-                j = src.index("}", i + 2)
-                sub = src[i + 2 : j]
-                i = j + 1
+                sub_src, i = _read_braced(src, i + 1)
             else:
-                sub = src[i + 1]
+                sub_src = src[i + 1 : i + 2]
                 i += 2
-            out.append(("_" + sub, False))
+            base_xml = parts.pop() if parts else _mrun("", False)
+            sub_xml = _latex_to_omml_xml(sub_src)
+            parts.append(f"<m:sSub><m:e>{base_xml}</m:e><m:sub>{sub_xml}</m:sub></m:sSub>")
         elif src[i] == "\\":
             i += 1
         else:
-            j = i
-            while j < len(src) and src[j] not in "\\_":
-                j += 1
-            for ch in src[i:j]:
-                out.append((ch, ch.isalpha()))
-            i = j
-    return out
+            ch = src[i]
+            parts.append(_mrun(ch, ch.isalpha()))
+            i += 1
+    return "".join(parts)
 
 
 def add_omml(p, src, display=False):
-    inner = ""
-    for text, ital in _latex_to_omml_runs(src):
-        if text.startswith("_") and len(text) > 1:
-            inner += _mrun(text[1:], False)
-        else:
-            inner += _mrun(text, ital)
+    inner = _latex_to_omml_xml(src)
     if display:
         xml = f'<m:oMathPara xmlns:m="{M_NS}"><m:oMath>{inner}</m:oMath></m:oMathPara>'
     else:
@@ -230,7 +232,10 @@ def add_booktabs_table(doc, rows, total_twips=9360, font_pt=9):
     t = doc.add_table(rows=len(rows), cols=ncols)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     tblPr = t._tbl.tblPr
-    # Fixed layout + total width
+    # Replace existing tblW/tblLayout/tblBorders so no duplicate OOXML elements exist
+    for tag in ("w:tblW", "w:tblLayout", "w:tblBorders"):
+        for old in list(tblPr.findall(qn(tag))):
+            tblPr.remove(old)
     tblW = OxmlElement("w:tblW")
     tblW.set(qn("w:w"), str(total_twips))
     tblW.set(qn("w:type"), "dxa")
@@ -270,12 +275,15 @@ def add_booktabs_table(doc, rows, total_twips=9360, font_pt=9):
         for ci, cell_txt in enumerate(row):
             cell = t.cell(ri, ci)
             tcPr = cell._tc.get_or_add_tcPr()
+            for old in list(tcPr.findall(qn("w:tcW"))):
+                tcPr.remove(old)
             tcW = OxmlElement("w:tcW")
             tcW.set(qn("w:w"), str(col_ws[ci]))
             tcW.set(qn("w:type"), "dxa")
             tcPr.append(tcW)
             if ri == 0:
-                # bottom border under header
+                for old in list(tcPr.findall(qn("w:tcBorders"))):
+                    tcPr.remove(old)
                 tcB = parse_xml(
                     f'<w:tcBorders {nsdecls("w")}>'
                     '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
