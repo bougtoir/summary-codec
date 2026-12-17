@@ -1,0 +1,111 @@
+## Page 1: Generative AI policies for journals
+URL: https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals
+
+Generative AI policies for journals
+
+# Generative AI policies for journals
+
+Guidance for authors, reviewers and editors on the responsible and transparent use of generative AI tools in journal publishing.
+
+## Responsible AI use in scholarly publishing
+
+Generative AI* and AI-assisted technologies (“AI tools”) have been rapidly adopted in research and scholarly publishing. They offer significant benefits to researchers, but also require clear standards for responsible and transparent use.
+
+These policies aim to provide transparency and guidance to journal authors, reviewers and editors. Elsevier will continue to monitor developments in this area and will update these policies as practices, technologies and standards evolve.
+
+View our generative AI policies for books and commissioned content
+
+## For authors
+
+### The use of AI tools in research and manuscript preparation: an overview 
+
+We recognize the potential of AI tools, when used responsibly, to help researchers work efficiently, gain critical insights fast and achieve better outcomes. 
+
+Increasingly, these tools, including AI agents and deep research tools, are helping researchers to summarize literature, provide an overview of a field, identify research gaps, brainstorm ideas, analyse data, write code, and provide tailored support for tasks such as content organization and improving the language and readability of their manuscripts. 
+
+Authors preparing a manuscript for an Elsevier journal are welcome to use AI tools to support them in these tasks. Used responsibly, these tools can strengthen their work, while human critical thinking, expertise and evaluation remain essential. 
+
+It’s important that AI tools are always applied with human oversight and control, as ultimately, authors are responsible and accountable for the contents of their own work. 
+
+This includes accountability for:
+
+- Reviewing and verifying the accuracy, completeness, and impartiality of all AI-generated output (including carefully checking all sources, as AI-generated references can be incorrect or fabricated).
+- Editing and adapting all material thoroughly to ensure the manuscript represents the author’s authentic and original contribution and reflects their own analysis, interpretation, insights and ideas.
+- Being transparent about any tools or sources used, AI-based or otherwise. For the use of AI tools specifically, this means including a disclosure statement upon submission.
+- Checking the terms and conditions of any AI tools used, to ensure data privacy, intellectual property and other rights are safeguarded. 
+
+### Responsible use of AI tools
+
+AI tools differ significantly in how they handle user data. Before using an AI tool, authors should check its terms and conditions to make sure their data and input, including any unpublished manuscripts, stay private and confidential. They should confirm that the tool is granted the right to use their data and materials only to provide the requested service, and no other rights have been granted, such as the right to train on those materials. Extra care should be taken with any personally identifiable information. 
+
+AI tools can produce text that sounds convincing but is factually wrong and can reflect biases in the data used to train them. Authors should therefore check all AI generated output for factual errors and for any potential bias. 
+
+Authors should also confirm that the AI tool does not place restrictions on how its outputs can be used, to avoid restricting the subsequent publication of the article.
+
+### Authorship
+
+Authorship comes with responsibilities that only a person can hold. Each author is accountable for ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved. Authorship also requires the ability to approve the final version of the work and agree to its submission. 
+
+Authors are also responsible for ensuring that the work is original and has not been published before, that the stated authors qualify for authorship, and that the work does not infringe third party rights. Before submitting, authors should familiarize themselves with Elsevier’s Ethics in Publishing policy.
+
+## Disclosure
+
+Disclosing the use of AI tools builds transparency and trust between authors, readers, reviewers, and editors.
+
+Authors should disclose the use of AI tools for manuscript preparation in a separate AI declaration statement included in their manuscript upon submission. This statement will appear in the published article. The declaration should cover which AI tools were used, the purpose of their use, and the extent of the author’s oversight of the output. 
+
+Authors are recommended to use the following format for their declaration:
+
+Title of section: Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+Statement: During the preparation of this work, the author(s) used [NAME OF TOOL / SERVICE] in order to [REASON]. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.
+
+Please note: Basic checks of grammar, spelling and punctuation do not need a declaration statement. However, when an AI tool makes substantive changes to sentence structure or organization of a part of the text, this should be disclosed. In addition, authors are not required to disclose the use of AI tools or features within specialist disability-related assistive technology, provided these are used solely for accessibility purposes.
+
+### Disclosing the use of AI tools in research methods
+
+Many researchers use AI tools in formal research design or research methods (such as in AI-assisted imaging approaches, predictive modelling of clinical outcomes, data analysis, or writing and editing code). 
+
+Where the use of AI tools forms part of the research design or research methods, the use of the tools must also be described in a reproducible manner in the Methods section or another relevant section of the manuscript. This should include the name of the model or tool, the version used, and the developer or manufacturer, where applicable. Authors should adhere to the tools’ usage policies and ensure proper attribution where required.
+
+## The use of AI tools in figures, images and artwork
+
+The use of AI tools for the creation of figures, images and artwork is only permitted in specific circumstances. 
+
+Images generally fall into four categories, and the permitted use of AI tools differs for each of these categories, as described below.
+
+### (1) Explanatory images
+
+Explanatory images illustrate concepts, processes or relationships (such as flow charts, decision trees, timelines or schematic conceptual illustrations).
+
+Authors may use AI tools to support the creation of certain types of explanatory images for publication, such as flow charts, decision trees, timelines, schematic conceptual illustrations, or experimental workflow diagrams.
+
+Where AI tools are used for this purpose, the principles of responsible use, human oversight, transparency, disclosure and authorship, as described in the section on “Authorship” apply. 
+
+The use of AI tools should be disclosed in the caption of each image (including the specific tool, version, and how the tool was used) and in the general AI disclosure statement in the article.
+
+### (2) Research and data images
+
+Research and data images present research data or results. These include (a) data visualizations, which are generated from underlying datasets through analytical, computational, or statistical workflows (such as plots, charts, graphs, or heatmaps) and (b) primary research images, which represent primary observed or experimental data (such as microscopy, histology, western blots, radiology scans, or patient images).
+
+#### 2a) Data visualizations
+
+Data visualizations present results derived from underlying datasets through analytical, computational, or statistical workflows (such as plots, charts, graphs, or heatmaps).
+
+AI tools must not be used to fabricate results, invent or alter underlying data, or generate figures that are not faithfully derived from the underlying data and methods used in the research.
+
+AI tools may be used to support the creation of data visualizations only when the visual output is directly derived from underlying data. Such visualizations must be created via reproducible analytical, computational, or statistical methods that are clearly reported within the Methods section. Where AI tools are used in the generation of data visualizations, authors should disclose the name of the model or tool, the version used, and the developer or manufacturer, in the Methods section. Authors should adhere to the AI tools’ usage policies and ensure proper attribution where required. Authors may be asked to provide documentation of their AI use and the original, unprocessed images for editorial assessment.
+
+#### 2b) Primary research images
+
+Primary research images represent primary observed or experimental data (such as microscopy, histology, western blots, radiology scans, or patient images).
+
+AI tools must not be used to create or alter images that represent primary observed or experimental data that were not directly obtained in the research. This includes adjustments to brightness, contrast, or color balance, which should only be done using established image processing software. Please refer to our artwork instructions for more information.
+
+### (3) Graphical abstracts
+
+Graphical abstracts are required by some journals and are created to visually summarize the article.
+
+General-purpose generative AI image tools should not be used to create graphical abstracts. Graphical abstracts are often complex visual summaries that combine multiple graphical elements, icons, and design components, which makes general-purpose generative AI tools unsuitable. 
+
+Authors are encouraged to use dedicated scientific illustration tools when

@@ -1,0 +1,26 @@
+{
+  "retrieved_utc": "2026-12-17T00:48:37.985146+00:00",
+  "files": [
+    {
+      "file": "jbi_guide_for_authors_2026-12-17.txt",
+      "url": "https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/guide-for-authors",
+      "size_bytes": 77398,
+      "sha256": "3bf72ab9aab1665e6ba53c46c906151cc92cc048405a2fd8c0ea5a3aecadd6d6",
+      "license_note": "Elsevier ScienceDirect (Copyright 2026 Elsevier B.V.)"
+    },
+    {
+      "file": "jbi_aims_oa_excerpt_2026-12-17.txt",
+      "url": "https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/open-access-options",
+      "size_bytes": 27632,
+      "sha256": "e14d2584bd6137b3aa8a928db6ea6ba9917eadc98e27d7e14e71a01b6ab6fb35",
+      "license_note": "Elsevier ScienceDirect (Copyright 2026 Elsevier B.V.)"
+    },
+    {
+      "file": "elsevier_genai_policy_journals_2026-12-17.txt",
+      "url": "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals",
+      "size_bytes": 10163,
+      "sha256": "9cfdf0148a81086f4b3b5e279979444f4999d5401065487126e2b2a54e0e34ae",
+      "license_note": "Elsevier B.V. Policy Document"
+    }
+  ]
+}

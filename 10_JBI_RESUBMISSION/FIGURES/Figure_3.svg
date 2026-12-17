@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" width="396.850394pt" height="232.440945pt" viewBox="0 0 396.850394 232.440945" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 232.440945 
+L 396.850394 232.440945 
+L 396.850394 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 11.905512 52.440945 
+L 124.15748 52.440945 
+Q 127.559055 52.440945 127.559055 49.03937 
+L 127.559055 18.992126 
+Q 127.559055 15.590551 124.15748 15.590551 
+L 11.905512 15.590551 
+Q 8.503937 15.590551 8.503937 18.992126 
+L 8.503937 49.03937 
+Q 8.503937 52.440945 11.905512 52.440945 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #fdf2d0; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 11.905512 114.80315 
+L 124.15748 114.80315 
+Q 127.559055 114.80315 127.559055 111.401575 
+L 127.559055 81.354331 
+Q 127.559055 77.952756 124.15748 77.952756 
+L 11.905512 77.952756 
+Q 8.503937 77.952756 8.503937 81.354331 
+L 8.503937 111.401575 
+Q 8.503937 114.80315 11.905512 114.80315 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #fdf2d0; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 150.80315 87.874016 
+L 246.047244 87.874016 
+Q 249.448819 87.874016 249.448819 84.472441 
+L 249.448819 45.92126 
+Q 249.448819 42.519685 246.047244 42.519685 
+L 150.80315 42.519685 
+Q 147.401575 42.519685 147.401575 45.92126 
+L 147.401575 84.472441 
+Q 147.401575 87.874016 150.80315 87.874016 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #dce9f7; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 150.80315 170.07874 
+L 246.047244 170.07874 
+Q 249.448819 170.07874 249.448819 166.677165 
+L 249.448819 133.795276 
+Q 249.448819 130.393701 246.047244 130.393701 
+L 150.80315 130.393701 
+Q 147.401575 130.393701 147.401575 133.795276 
+L 147.401575 166.677165 
+Q 147.401575 170.07874 150.80315 170.07874 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #f7dcdc; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 303.874016 130.393701 
+L 376.440945 130.393701 
+Q 379.84252 130.393701 379.84252 126.992126 
+L 379.84252 77.102362 
+Q 379.84252 73.700787 376.440945 73.700787 
+L 303.874016 73.700787 
+Q 300.472441 73.700787 300.472441 77.102362 
+L 300.472441 126.992126 
+Q 300.472441 130.393701 303.874016 130.393701 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #b02020; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(49.164309 31.852037)">Insider edits</text>
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(43.911027 39.757115)">displayed value</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(39.242902 94.214242)">recompute hashes</text>
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(37.491809 102.11932)">+ new key + re-sign</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(171.777619 59.122163)">Object passes all</text>
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(165.555275 67.027241)">cryptographic checks</text>
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(163.963322 74.932319)"><tspan style="font-family: \'DejaVu Sans\', sans-serif">✓</tspan> hashes <tspan style="font-family: \'DejaVu Sans\', sans-serif">✓</tspan> signature</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(176.639337 148.07251)">recomputed V</text>
+    <text style="font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" transform="translate(170.048947 155.977588)">≠ stored displayed</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(319.93459 99.883533)">SEMANTIC_</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #ffffff" transform="translate(321.29959 107.788611)">MISMATCH</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="198.425197" y="200.210197" transform="rotate(-0 198.425197 200.210197)">15/15 forged objects detected — cryptography alone cannot tell the lie</text>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 7px; font-family: 'Nimbus Sans', Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="198.425197" y="220.056545" transform="rotate(-0 198.425197 220.056545)">truth ≠ signature;  the contract = integrity + semantics + level</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 127.559055 34.015748 
+Q 137.480315 43.937008 146.690062 53.146755 
+" clip-path="url(#p8c4d386455)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 145.558691 49.752643 
+L 146.690062 53.146755 
+L 143.29595 52.015384 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #404040; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 127.559055 96.377953 
+Q 137.480315 86.456693 146.690062 77.246946 
+" clip-path="url(#p8c4d386455)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 143.29595 78.378316 
+L 146.690062 77.246946 
+L 145.558691 80.641058 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #404040; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 198.425197 87.874016 
+Q 198.425197 109.133858 198.425197 129.38747 
+" clip-path="url(#p8c4d386455)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 200.025197 126.18747 
+L 198.425197 129.38747 
+L 196.825197 126.18747 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #404040; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 249.448819 150.23622 
+Q 274.96063 133.228346 299.635206 116.778629 
+" clip-path="url(#p8c4d386455)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 296.085125 117.222389 
+L 299.635206 116.778629 
+L 297.860166 119.88495 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #404040; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 249.448819 65.19685 
+Q 274.96063 76.535433 299.552936 87.465347 
+" clip-path="url(#p8c4d386455)" style="fill: none; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 297.27856 84.703605 
+L 299.552936 87.465347 
+L 295.978917 87.627802 
+z
+" clip-path="url(#p8c4d386455)" style="fill: #404040; stroke: #404040; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8c4d386455">
+   <rect x="0" y="0" width="396.850394" height="232.440945"/>
+  </clipPath>
+ </defs>
+</svg>

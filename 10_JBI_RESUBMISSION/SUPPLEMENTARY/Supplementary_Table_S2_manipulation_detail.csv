@@ -1,0 +1,11 @@
+condition,observed,n
+copied,VALID,21
+corrupted,CORRUPT,15
+corrupted,PARTIALLY_VERIFIABLE,6
+format_converted,PAYLOAD_MISSING,21
+metadata_stripped,PAYLOAD_MISSING,21
+native,VALID,21
+payload_swapped,PARTIALLY_VERIFIABLE,21
+re_saved,PARTIALLY_VERIFIABLE,7
+re_saved,PAYLOAD_MISSING,14
+visible_altered,PARTIALLY_VERIFIABLE,21
