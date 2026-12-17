@@ -1,0 +1,329 @@
+## Page 1: Guide for authors - Journal of Biomedical Informatics - ISSN 1532-0464 | ScienceDirect.com by Elsevier
+URL: https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/guide-for-authors
+
+Guide for authors - Journal of Biomedical Informatics - ISSN 1532-0464 | ScienceDirect.com by Elsevier
+
+# Journal of Biomedical Informatics
+
+## Guide for authors
+
+About the journal
+
+- Aims and scope
+- Article types
+- Peer review
+- Open access
+
+Ethics and policies
+
+- Publishing ethics
+- Submission declaration
+- Authorship
+- Group authorship
+- Changes to authorship
+- Declaration of competing interests
+- Funding sources
+- Declaration of generative AI use
+- Preprints
+- Use of inclusive language
+- Reporting sex- and gender-based analyses
+- Image manipulation
+- Jurisdictional claims
+- Studies in humans
+- Human biological material
+- Studies in animals
+- Clinical Trials
+- Systematic reviews and meta-analyses
+- Delayed publication
+- Withdrawal, correction, or retraction
+
+Writing and formatting
+
+- File format
+- LaTeX
+- Title page
+- Structured abstract
+- Keywords
+- Graphical abstract
+- Math formulae
+- Tables
+- Figures, images, and other artwork
+- Generative AI and figures, images and other artwork
+- Supplementary material
+- Video
+- Research data
+- Journal specific information: Writing and formatting
+- Article structure
+- References
+
+Submitting your manuscript
+
+- Submission checklist
+- Cover letter
+- Submit online
+
+After receiving a final decision
+
+- Article Transfer Service
+- Publishing agreement
+- License options
+- Open access
+- Permission for copyrighted works
+- Proof correction
+- Sharing your published article
+
+Resources for authors
+
+- Elsevier Researcher Academy
+- Language and editing services
+
+Getting help and support
+
+## Guide for authors
+
+### About the journal
+
+#### Aims and scope
+
+Endorsed by the American Medical Informatics Association
+
+The Journal of Biomedical Informatics (JBI) is the premier methodology journal in the field of biomedical informatics. JBI publishes research on new methodologies and techniques that have general applicability and form the basis for the evolving science of biomedical informatics. Papers should focus on a real-world biomedical or clinical problem, develop a novel approach to address the problem, and evaluate its appropriateness in comparison to the current state-of-the-art (SoA) methods. Involvement of healthcare professionals in motivating the work and evaluation of results is expected.
+
+Focus Areas and Topics of Interest
+
+JBI seeks to publish papers that make a conceptual contribution to the field, typically by describing an innovation in methodology or technique or by discussing substantive generalizable lessons that have been learned in the context of an informatics project. When a methodological contribution has a theoretical basis, that theory is an appropriate emphasis for papers as well. Research papers may also present a novel "method of methods" explaining how to apply the existing methods to a space of biomedical problems that share unique characteristics influencing the choice of methods.
+
+JBI publishes papers on a wide range of informatics topics. However, across these topics, papers must build on deep understanding and utilization of medical domain knowledge and should consider pragmatic translation for clinical care or applications. Topics of interest include (but are not limited to) clinical decision support, patient safety, natural language processing, artificial intelligence and machine learning, knowledge representation for healthcare, translational bioinformatics, clinical research informatics, and clinical informatics. Additional considerations for papers in the areas of translational bioinformatics, machine learning, security and privacy are provided below. Irrespective of the topic, papers must focus on novel informatics methods and its comparison to the current approaches.
+
+Manuscripts can be submitted in the following categories: original research, methodological review (by-invitation only), commentaries (usually by-invitation), special communication, letters to the editor, and editorials (by-invitation only); (see additional details on each of these categories below). Given the international readership of JBI, country-specific health systems or approaches will be considered only if they offer generalizable lessons that are relevant to the broader readership, regardless of their country, language, culture, or health system.
+
+Specific considerations for manuscripts in certain topical areas have also been provided in recent editorials.
+
+If you are considering an article with a focus on translational bioinformatics , please read this editorial. Biologic discoveries based on the use of routine informatics techniques may be important biologic contributions, but are not suitable for JBI. In addition, please note that JBI publishes bioinformatics papers only if they deal with issues in translational (human) science (e.g., translational bioinformatics papers).
+
+If you are considering an article describing a new machine learning approach, please read this editorial. Machine learning papers would be considered only if the methods that are introduced demonstrate substantial novelty and advancement beyond the current SoA and their evaluation is sound and includes an assessment of the potential of the method to be used in clinical practice. For example, submissions reporting publishing marginally SoA findings without an in-depth analysis or discussion of how the methods are potentially generalizable (or applicable in a wider setting) would not be considered. Novel and important clinical problems addressed by existing machine learning methods may warrant Special Communication papers if their discussion includes novel insights or lessons learned for future research in such domains.
+
+Authors considering an article on biomedical privacy and security, please read this editorial. To be considered, the privacy and security methods that are introduced should demonstrate substantial novelty and advancement beyond the SoA, should be specific to the biomedical informatics domain, and their practical application and/or likely real-world usefulness in the biomedical domain.
+
+Please note that papers related to signal processing, imaging, medical devices, or communication networks are outside the scope of the journal unless they combine knowledge-intensive approaches involving ontologies.
+
+Please also consult the editorial that explains where to direct Artificial Intelligence in Medicine-related manuscripts for peer review and possible publication, considering the different scope of the three Elsevier medical informatics journals: JBI, Artificial Intelligence in Medicine, and Intelligence-based Medicine.
+
+#### Original research
+
+Presentation and discussion of a biomedically or clinically motivated system or approach that has required the development of innovative methods rather than the application of established techniques. Motivating applications may be discussed, but the new method should be discussed so that generalizability is clear, ideally with an assessment of its range of applicability. Please choose the article type "Research Paper" during the submission process.
+
+#### Methodological review (by-invitation only)
+
+Review articles are commissioned by the Editors and are by invitation only. Unsolicited review manuscripts and review proposals will not be considered. Invited submissions are subject to the journal’s standard editorial and peer-review process.
+
+Reviews of a methodological approach that summarize its introduction, use, successes, and limitations. Such reviews will also often propose future research directions or critique a method and discuss the range of problems for which it may not be an appropriate solution. Note that such reviews should focus on a method or approach, not on specific application domain (e.g., avoid submitting on reviews such as "Computers in Diabetes Management"). Please choose the article type "Review article" during the submission process.
+
+To ensure that your methodological review to JBI is considered, please bear in mind that:
+
+1. The paper should meet JBI's Aims and Scope - focus on novel biomedical informatics methods that have been developed rather than on application of methods. 
+2. In a methodological review you are expected to specify the systematic methods (including the exact search terms and the resources that were searched (e.g., Pubmed, Scholar) by which you searched for papers, and present a Prisma Diagram https://www.prisma-statement.org/prisma-2020-flow-diagram 
+3. The focus of the review should not be too broad nor too narrow. 4) The paper should follow an informed and relevant way to organize the breadth of papers; a simple bibliometric organization, like the countries and years of publication, the diseases in which the methods have been applied is not appropriate. 
+4. The Discussion should bring new insights to developers of novel biomedical informatics methods. 
+5. The methods reviewed should be translational to medicine. 
+6. Please also explain in the Statement of Significance how you go beyond existing surveys related to your topic - see Statement of Significance.
+
+#### Special communication
+
+These are articles that address an issue of broad interest to the methodologically-oriented informatics research community and clearly communicate generalizable novel conclusions/recommendations/lessons-learned that are useful to the developers or users of biomedical informatics methods. These lessons should be based on the application of existing biomedical informatics methods and should present such results. They may report on the results of research studies, including an application of an existing biomedical informatics approach in a new informatics domain. Alternatively, they could report on widely adopted biomedical informatics tools or standards (e.g., REDCap, FHIR, OMOP, openEHR).
+
+#### Commentaries
+
+These are articles, generally shorter than research papers, that tend to discuss previously published articles or a theme that is an important area of focus for the methodological basis of biomedical informatics research and its a
+
+---
+
+## Page 2: Open access information - Journal of Biomedical Informatics - ISSN 1532-0464 | ScienceDirect.com by Elsevier
+URL: https://www.sciencedirect.com/journal/journal-of-biomedical-informatics/publish/open-access-options
+
+Open access information - Journal of Biomedical Informatics - ISSN 1532-0464 | ScienceDirect.com by Elsevier
+
+# Journal of Biomedical Informatics
+
+## Open access information
+
+Introduction
+
+Open Access Licences
+
+- User rights
+- Creative Commons Attribution (CC BY)
+- Creative Commons Attribution-NonCommercial (CC BY-NC)
+- Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND)
+
+Article Publishing Charge (APC)
+
+Policies
+
+- Best price promise
+- Open access agreements
+- Funding arrangements
+- Author rights
+- Self-archiving
+- Responsible sharing
+
+Author Resources and Support
+
+- Learn more about
+- Contact details
+
+## Open access information
+
+### Introduction
+
+Journal of Biomedical Informatics offers authors two choices to publish their research:
+
+| Open access | Subscription |
+| --- | --- |
+| Also called gold open access. Articles are freely available to both subscribers and the wider public with permitted reuse. | Articles are made available to subscribers as well as developing countries and patient groups through our access programs. |
+| An open access publication fee is payable by authors, or their institution or funder. | No open access publication fee. |
+
+In accordance with funding body requirements, Elsevier offers alternative open access publishing options. Visit our open access page for full information.
+
+Your publication choice will have no effect on the peer review process or acceptance of your submission.
+
+### Open Access Licences
+
+#### User rights
+
+All articles published open access will be immediately and permanently free for everyone to read and download, copy and distribute. We offer authors a choice of user licenses, which define the permitted reuse of articles. We currently offer the following license(s) for this journal:
+
+#### Creative Commons Attribution (CC BY)
+
+Allows users to: distribute and copy the article; create extracts, abstracts, and other revised versions, adaptations or derivative works of or from an article (such as a translation); include in a collective work (such as an anthology); and text or data mine the article. These uses are permitted even for commercial purposes, provided the user: gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); includes a link to the license; indicates if changes were made; and does not represent the author(s) as endorsing the adaptation of the article or modify the article in such a way as to damage the authors' honor or reputation.
+
+#### Creative Commons Attribution-NonCommercial (CC BY-NC)
+
+Allows users to: distribute and copy the article; create extracts, abstracts, and other revised versions, adaptations or derivative works of or from an article (such as a translation); include in a collective work (such as an anthology); and text or data mine the article. These uses are permitted only for non-commercial purposes, and provided the user: gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); includes a link to the license; indicates if changes were made; and does not represent the author(s) as endorsing the adaptation of the article or modify the article in such a way as to damage the authors' honor or reputation. 
+
+#### Creative Commons Attribution-NonCommercial-NoDerivs (CC BY-NC-ND)
+
+Allows users to: distribute and copy the article; and include in a collective work (such as an anthology). These uses are permitted only for non-commercial purposes, and provided the user: gives appropriate credit to the author(s) (with a link to the formal publication through the relevant DOI); provides a link to the license; and does not alter or modify the article.
+
+If you need to comply with your funding body policy you can apply for a CC BY license after your manuscript is accepted for publication.
+
+### Article Publishing Charge (APC)
+
+To provide open access, this journal has a publication fee (Article Publishing Charge, APC) which needs to be met by the authors, or their institution or funders, for each article published open access. This ensures your article will be immediately and permanently free to access by everyone.
+
+The Article Publishing Charge for this journal is:
+
+| Article type | Article Publishing Charge (excl. taxes) |
+| --- | --- |
+| All articles | USD 3550 |
+
+### Policies
+
+#### Best price promise
+
+Our Online Author Communication System (OACS) ensures you are offered the lowest possible Article Publishing Charge to publish an article in your chosen journal. During submission you will be presented with a personalized OA Article Publishing Charge based on your individual context (your country, institutional affiliation, and any society membership for example) as well as considering the journal involved.
+
+Learn more about Elsevier's pricing policy.
+
+#### Open access agreements
+
+Elsevier has reached open access agreements with an increasing number of institutions and university consortia around the world. Find out what this means for authors on our open access agreements page.
+
+#### Funding arrangements
+
+Elsevier partners with funding bodies to provide guidance for authors on how to comply with funding body open access policies. Find out more on our funding arrangements page. 
+
+#### Author rights
+
+For open access publishing this journal uses a licensing agreement. Authors will retain copyright alongside scholarly usage rights and Elsevier will be granted publishing and distribution rights.
+
+#### Self-archiving
+
+Green open access (or self-archiving) allows authors to share subscription-based research in approved ways. Under the subscription model, authors may self-archive the accepted manuscript and grant public access via their institution’s repository after an embargo period. For subscription articles, an embargo period helps journals deliver value to subscribers before a manuscript becomes freely accessible. The embargo period begins from the date the article is formally published online in its final and fully citable form. This journal has an embargo period of 12 months for self-archiving. The published article itself may not be publicly shared on platforms such as ResearchGate or Academia.edu to support the sustainability of peer‑reviewed research in journals.
+
+#### Responsible sharing
+
+Find out how you can share your research published in Elsevier journals. 
+
+### Author Resources and Support
+
+#### Learn more about
+
+#### Contact details
+
+Frequently asked questions and answers are available in the Journal Article Publishing Support Centre. If you have any further questions, you can also chat with an agent using the chat box available on the site.
+
+All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply.
+
+---
+
+## Page 3: Generative AI Policies for Books and Commissioned Content | Elsevier
+URL: https://www.elsevier.com/about/policies-and-standards/the-use-of-generative-ai-and-ai-assisted-technologies-in-writing-for-elsevier
+
+Generative AI Policies for Books and Commissioned Content | Elsevier
+
+# Generative AI Policies for Books and Commissioned Content
+
+## About
+
+Elsevier’s Generative AI policies aim to provide greater transparency and guidance to authors, readers, editors and reviewers in relation to generative AI and AI-assisted technologies. Elsevier will monitor ongoing developments in this area closely and will adjust or refine these policies as appropriate. Please see below for more details on Generative AI use in writing, editing, or reviewing of books and commissioned content.
+
+## For Authors
+
+### The use of generative AI and AI-assisted technologies in the writing process
+
+This policy aims to provide greater transparency and guidance to authors, readers, reviewers, editors, and contributors in relation to generative AI and AI-assisted technologies. Elsevier will continue to monitor developments in this area and will adjust or refine policies as appropriate. The following guidance is specifically for authors of books and commissioned content. 
+
+Elsevier recognizes the potential of generative AI and AI-assisted technologies (“AI Tools”), when used responsibly, to help authors work efficiently, gain critical research, educational, or clinical insights, and achieve better outcomes. Increasingly, these tools, including AI agents and deep research tools, are helping authors to synthesize complex literature, provide an overview of a field, review evidence-based clinical care, identify research gaps, and provide tailored support for tasks such as content organization and improving language and readability. Authors preparing a manuscript for Elsevier can use AI Tools to support them. 
+
+These tools must never be used as a substitute for human critical thinking, expertise and evaluation. AI Tools should always be applied with human oversight and control. Ultimately, authors are responsible and accountable for the contents of their work. This includes accountability for:
+
+- Carefully reviewing the terms and conditions of any AI Tool to ensure that:
+
+- their use of the AI Tool maintains the privacy and confidentiality of their data and inputs to the AI Tool, including unpublished and published manuscripts, and any personally identifiable information. 
+- they only grant limited rights to the AI Tool to provide a service to them.
+- the terms and conditions do not restrict the subsequent publication or dissemination of their work.
+- Ensuring that no content is uploaded to any AI Tool which might infringe the author’s or Elsevier’s intellectual property (for example, content from a previous edition that is being revised).
+- Carefully reviewing and verifying the accuracy, comprehensiveness, and impartiality of all AI-generated output (including checking the sources, as AI-generated references can be incorrect or fabricated).
+- Editing and adapting all material thoroughly to ensure the manuscript represents the author’s authentic and original contribution and reflects their own analysis, interpretation, insights and ideas.
+- Ensuring the use of any tools or sources, AI-based or otherwise, is made clear and transparent to readers — for the use of AI Tools we require a disclosure statement upon submission.
+
+### Responsible use of AI and AI-assisted Tools
+
+Authors must check the terms and conditions of any AI Tool that they use to ensure that the privacy and confidentiality of their data and inputs, including their unpublished and published manuscripts, is maintained. Particular care should be taken with any personally identifiable data. Images that duplicate or refer to existing copyrighted images, real people, or others’ identifiable products or brands must not be generated, nor any likeness of an individual’s voice. Authors should check for factual errors and for any potential bias. 
+
+Authors should also check the terms and conditions of any AI Tool they wish to use so that the AI Tool is only granted restricted rights to use their materials (i.e., to provide a service to the user) and not any other rights (including without limitation the right to train the AI Tool on those materials). They must also ensure that the AI Tool does not impose constraints on the use of outputs from the AI Tool in a way that could restrict the subsequent publication of the relevant book chapter or commissioned content. 
+
+#### Disclosure
+
+Authors should disclose the use of AI Tools for manuscript preparation in a separate AI declaration statement upon submission. The statement should be inserted at the end of the manuscript, immediately above the references, entitled ‘Declaration of Generative AI and AI-assisted technologies in the writing process.’ The statement will appear in the published work. Authors should document their use of AI, including the name of the AI Tool used, the purpose of the use, and the extent of their oversight. Declaring the use of AI Tools supports transparency and trust between authors, readers, reviewers, editors and contributors and facilitates compliance with the terms of use of the relevant AI Tool. Basic checks of grammar, spelling and punctuation need no declaration. AI use in the research process should be declared and described in detail in the methods section, if relevant. 
+
+#### Authorship
+
+Authors should not list AI Tools as an author or co-author, nor cite AI Tools as an author. Authorship implies responsibilities and tasks that can only be attributed to and performed by humans. Each individual author is accountable for ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved. Authorship requires the ability to approve the final version of the work and agree to its submission. Authors are also responsible for ensuring that the work is original and has not been previously published, that the stated authors qualify for authorship, and the work does not infringe third party rights, and should familiarize themselves with Elsevier’s Publishing ethics for books policy before they submit.
+
+## The use of generative AI and AI-assisted tools in figures, images and artwork
+
+Elsevier does not permit the use of generative AI or AI-assisted tools to create or alter images in submitted manuscripts. This may include enhancing, obscuring, moving, removing, or introducing a specific feature within an image or figure. Adjustments of brightness, contrast, or color balance are acceptable if they do not obscure or eliminate any information present in the original. Image forensics tools or specialized software might be applied to submitted manuscripts to identify suspected image irregularities.
+
+The only exception is if the use of generative AI or AI-assisted tools is part of the research design or research methods (such as in AI-assisted imaging approaches to generate or interpret the underlying research data, for example in the field of biomedical imaging). If this is done, such use must be described in a reproducible manner in the methods section. This should include an explanation of how the generative AI or AI-assisted tools were used in the image creation or alteration process, and the name of the model or tool, version and extension numbers, and manufacturer. Authors should adhere to the AI software’s specific usage policies and ensure correct content attribution. Where applicable, authors could be asked to provide pre-AI-adjusted versions of images and/or the composite raw images used to create the final submitted versions, for editorial assessment.
+
+The use of generative AI or AI-assisted tools in the production of artwork such as for book or commissioned content covers or graphical abstracts is not permitted.
+
+## For Editors
+
+### The use of generative AI and AI-assisted technologies in the editing process
+
+This policy aims to provide greater transparency and guidance to authors, editors and reviewers in relation to generative AI and AI-assisted technologies. Elsevier will monitor ongoing developments in this area closely and will adjust or refine the policy as appropriate. The following guidance is specifically for editors.
+
+All authors’ work must be treated as confidential. Editors should not upload authors’ material/manuscript or any part thereof into a generative AI tool as this may violate Elsevier’s confidentiality and proprietary rights and, where the material/manuscript contains personally identifiable information, may breach data privacy rights.
+
+This confidentiality requirement extends to all communication about the material/manuscript including any reports or correspondence, as they may contain confidential information about the material/manuscript, Elsevier, and/or the authors. 
+
+For this reason, editors should not upload their communications or any related material into an AI tool, even if it is just for the purpose of improving language and readability. 
+
+Elsevier abides by the highest standards of integrity in the editorial process which implies responsibilities that can only be attributed to humans. Generative AI or AI-assisted technologies should not be used by editors to assist in the evaluation of authors’ material/ manuscript as the critical thinking and original assessment needed for this work is outside of the scope of this technology and there is a risk that the technology will generate incorrect, incomplete or biased conclusions about the manuscript. The editor is responsible and accountable for the editorial process. 
+
+Elsevier’s AI policy for book authors states that authors are allowed to use generative AI and AI-assisted technologies in the writing process before submission, but only to improve the language and readability of their work and with the appropriate disclosure, as per our instructions in Elsevier’s Guide for Authors. 
+
+Please note that Elsevier owns identity protected AI-assisted technologies which conform to the RELX Responsible AI Principles. These in-house or licensed technologies respect confidentiality. Our programs are su

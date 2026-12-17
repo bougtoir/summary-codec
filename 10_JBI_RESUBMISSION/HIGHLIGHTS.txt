@@ -1,0 +1,8 @@
+# Optional Highlights (Note: Not required by JBI Guide for Authors; JBI requires Statement of Significance)
+# Provided in case Editorial Manager requests Highlights (each <= 85 characters including spaces)
+
+- STUP binds published biomedical figures and tables to verifiable L0-L4 contracts.
+- 84/84 encodings across five object classes and SVG/PNG/TIFF verified as valid.
+- 168 post-signing stress tests yielded zero silent valid classifications.
+- Semantic mismatch was caught in 15/15 validly re-signed insider forgeries.
+- All 24 biomedical cohort objects were independently reproduced and reanalyzed.
